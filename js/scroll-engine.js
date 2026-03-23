@@ -14,7 +14,7 @@
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = docHeight > 0 ? scrollTop / docHeight : 0;
         if (progressBar) {
-            progressBar.style.transform = `scaleX(${progress})`;
+            progressBar.style.setProperty('--scroll', progress);
         }
     }
 
