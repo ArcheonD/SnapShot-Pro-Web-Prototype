@@ -1,142 +1,198 @@
 /* =============================================
    SNAPSHOT PRO WEBSITE — Interactions
-   Card tilts, cursor glow, editor tool switching
+   Magnetic buttons, card tilts, cursor glow,
+   editor tools, keyboard shortcuts, toggle switches
    ============================================= */
 
 (function () {
     'use strict';
 
-    // Skip all interactions on touch devices
-    if ('ontouchstart' in window) return;
+    const isTouch = 'ontouchstart' in window;
 
     // ---- CURSOR GLOW ----
     const cursorGlow = document.getElementById('cursorGlow');
-    let glowVisible = false;
 
-    document.addEventListener('mousemove', (e) => {
-        if (cursorGlow) {
-            cursorGlow.style.left = e.clientX + 'px';
-            cursorGlow.style.top = e.clientY + 'px';
+    if (!isTouch && cursorGlow) {
+        let glowX = 0, glowY = 0;
+        let targetX = 0, targetY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+        });
+
+        function lerpGlow() {
+            glowX += (targetX - glowX) * 0.15;
+            glowY += (targetY - glowY) * 0.15;
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top = glowY + 'px';
+            requestAnimationFrame(lerpGlow);
         }
-    });
+        requestAnimationFrame(lerpGlow);
 
-    // Show glow only when hovering over glass cards
-    document.querySelectorAll('.glass-card').forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            if (cursorGlow) cursorGlow.classList.add('visible');
+        // Show glow on glass cards
+        document.querySelectorAll('.glass-card, .bento-card').forEach(card => {
+            card.addEventListener('mouseenter', () => cursorGlow.classList.add('visible'));
+            card.addEventListener('mouseleave', () => cursorGlow.classList.remove('visible'));
         });
-        card.addEventListener('mouseleave', () => {
-            if (cursorGlow) cursorGlow.classList.remove('visible');
+    }
+
+    // ---- MAGNETIC BUTTONS ----
+    if (!isTouch) {
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+                btn.style.transition = 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                setTimeout(() => { btn.style.transition = ''; }, 400);
+            });
         });
-    });
+    }
 
     // ---- CARD 3D TILT ----
-    const tiltCards = document.querySelectorAll('.feature-card, .privacy-card, .delight-card, .export-card');
+    if (!isTouch) {
+        const tiltCards = document.querySelectorAll('.bento-card, .feature-card, .privacy-item, .delight-card, .export-card, .editor-feat-card');
 
-    tiltCards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width;
-            const y = (e.clientY - rect.top) / rect.height;
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                const tiltX = (y - 0.5) * -6;
+                const tiltY = (x - 0.5) * 6;
+                card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-2px)`;
+            });
 
-            const tiltX = (y - 0.5) * -5; // max 5deg
-            const tiltY = (x - 0.5) * 5;
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+    }
 
-            card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-2px)`;
+    // ---- ORB PARALLAX (mouse-based lerp) ----
+    if (!isTouch) {
+        const orbs = document.querySelectorAll('.orb');
+        let mouseNormX = 0.5, mouseNormY = 0.5;
+        let orbX = 0.5, orbY = 0.5;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseNormX = e.clientX / window.innerWidth;
+            mouseNormY = e.clientY / window.innerHeight;
         });
 
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
-        });
-    });
+        function lerpOrbs() {
+            orbX += (mouseNormX - orbX) * 0.015;
+            orbY += (mouseNormY - orbY) * 0.015;
+            const offsetX = (orbX - 0.5) * 50;
+            const offsetY = (orbY - 0.5) * 50;
+
+            orbs.forEach((orb, i) => {
+                const factor = (i + 1) * 0.6;
+                orb.style.transform = `translate(${offsetX * factor}px, ${offsetY * factor}px)`;
+            });
+            requestAnimationFrame(lerpOrbs);
+        }
+        requestAnimationFrame(lerpOrbs);
+    }
 
     // ---- EDITOR TOOL SWITCHING ----
     const toolBtns = document.querySelectorAll('.editor-tool-btn');
-    const annotations = {
-        pen: ['annArrow'],       // show arrow for pen as proxy
+    const annotationMap = {
+        pen: ['annHighlight'],
         arrow: ['annArrow'],
         rectangle: ['annRect'],
-        circle: ['annRect'],     // show rect as proxy
+        circle: ['annRect'],
         text: ['annText'],
-        highlight: ['annText'],
+        highlight: ['annHighlight'],
         blur: ['annBlur'],
+        pixelate: ['annBlur'],
         crop: [],
         stamps: ['annArrow', 'annText']
     };
-
-    // All annotation IDs
-    const allAnns = ['annArrow', 'annRect', 'annText', 'annBlur'];
+    const allAnnotationIds = ['annArrow', 'annRect', 'annText', 'annBlur', 'annHighlight'];
 
     toolBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            // Update active state
             toolBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
             const tool = btn.dataset.tool;
-            const visible = annotations[tool] || [];
+            const visibleIds = annotationMap[tool] || [];
 
-            // Show/hide annotations
-            allAnns.forEach(id => {
+            allAnnotationIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
-                if (visible.includes(id)) {
-                    el.style.opacity = '1';
-                } else {
-                    el.style.opacity = '0.15';
-                }
+                el.style.opacity = visibleIds.includes(id) ? '1' : '0.1';
+                el.style.transition = 'opacity 0.4s ease';
             });
         });
     });
 
-    // ---- TERMINAL LINE ANIMATION ----
-    const terminalLines = document.querySelectorAll('.terminal-line');
-    const terminalObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const lines = entry.target.querySelectorAll('.terminal-line');
-                lines.forEach((line, i) => {
-                    line.style.opacity = '0';
-                    line.style.transform = 'translateX(-10px)';
-                    line.style.transition = `all 400ms cubic-bezier(0.16, 1, 0.3, 1) ${i * 150}ms`;
+    // ---- INTERACTIVE KEYBOARD SHORTCUTS ----
+    const shortcutRows = document.querySelectorAll('.shortcut-row[data-keys]');
 
-                    setTimeout(() => {
-                        line.style.opacity = '1';
-                        line.style.transform = 'translateX(0)';
-                    }, 50);
-                });
-                terminalObserver.unobserve(entry.target);
+    document.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+
+        shortcutRows.forEach(row => {
+            const keys = row.dataset.keys.split(',');
+            const match = keys.some(k => {
+                if (k === 'control') return e.ctrlKey;
+                if (k === 'alt') return e.altKey;
+                if (k === 'shift') return e.shiftKey;
+                if (k === 'delete') return key === 'delete';
+                return key === k.toLowerCase();
+            });
+
+            if (match) {
+                row.classList.add('active');
+                setTimeout(() => row.classList.remove('active'), 800);
             }
         });
-    }, { threshold: 0.3 });
-
-    const terminalCard = document.querySelector('.dev-terminal-card');
-    if (terminalCard) {
-        terminalObserver.observe(terminalCard);
-    }
-
-    // ---- NAV ACTIVE STATE ----
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.id;
-                navLinks.forEach(link => {
-                    if (link.getAttribute('href') === '#' + id) {
-                        link.style.color = 'var(--text-primary)';
-                    } else {
-                        link.style.color = '';
-                    }
-                });
-            }
-        });
-    }, {
-        threshold: 0.2,
-        rootMargin: '-80px 0px -50% 0px'
     });
 
-    sections.forEach(section => sectionObserver.observe(section));
+    // ---- TOGGLE SWITCHES (interactive demo) ----
+    document.querySelectorAll('.toggle-switch').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('on');
+        });
+    });
+
+    // ---- PANEL TAG TOGGLE ----
+    document.querySelectorAll('.panel-tag').forEach(tag => {
+        tag.addEventListener('click', () => {
+            tag.classList.toggle('active');
+        });
+    });
+
+    // ---- FLOATING BADGES (parallax on scroll) ----
+    const floatingBadges = document.querySelectorAll('.floating-badge');
+
+    if (!isTouch && floatingBadges.length > 0) {
+        function animateFloats() {
+            const t = performance.now() / 1000;
+            floatingBadges.forEach((badge, i) => {
+                const speed = parseFloat(badge.dataset.floatSpeed) || 1;
+                const y = Math.sin(t * speed + i * 1.5) * 12;
+                const x = Math.cos(t * speed * 0.7 + i * 2) * 8;
+                badge.style.transform = `translate(${x}px, ${y}px)`;
+            });
+            requestAnimationFrame(animateFloats);
+        }
+        requestAnimationFrame(animateFloats);
+    }
+
+    // ---- COMPARISON TABLE ROW HOVER ----
+    const tableRows = document.querySelectorAll('.comparison-table tbody tr');
+    tableRows.forEach(row => {
+        row.addEventListener('mouseenter', () => row.classList.add('hovered'));
+        row.addEventListener('mouseleave', () => row.classList.remove('hovered'));
+    });
 
 })();

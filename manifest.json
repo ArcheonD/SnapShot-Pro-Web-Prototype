@@ -1,0 +1,16 @@
+{
+    "name": "Snapshot Pro",
+    "short_name": "Snapshot Pro",
+    "description": "The ultimate browser screenshot tool. 7 capture modes, a full canvas editor, developer diagnostics, and cloud uploads.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#08080f",
+    "theme_color": "#0f0f1a",
+    "icons": [
+        {
+            "src": "assets/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}
