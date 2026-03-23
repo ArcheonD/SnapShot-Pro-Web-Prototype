@@ -3170,10 +3170,10 @@ kbd.card-shortcut {
   z-index: 5;
   will-change: transform;
 }
-.fb-1 { top: 10%; left: -12%; }
-.fb-2 { top: 55%; left: -15%; }
-.fb-3 { top: 8%; right: -10%; }
-.fb-4 { bottom: 15%; right: -12%; }
+.fb-1 { top: -8%; left: 5%; }
+.fb-2 { bottom: -5%; left: -5%; }
+.fb-3 { top: -8%; right: 5%; }
+.fb-4 { bottom: -5%; right: 0%; }
 
 /* ── Scroll Indicator ─────────────────────────────────────── */
 .scroll-indicator {
