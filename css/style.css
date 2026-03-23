@@ -106,19 +106,68 @@ input, textarea, select {
   --nav-height: 72px;
 }
 
-/* ── Light Theme ───────────────────────────────────────────── */
+/* ── Light Theme — Colorful Glassmorphism ──────────────────── */
 [data-theme="light"] {
-  --bg-deep: #f5f5fa;
-  --bg-primary: #ebebf2;
-  --bg-secondary: #e0e0ec;
-  --bg-tertiary: #d5d5e4;
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(0, 0, 0, 0.08);
+  --bg-deep: #f0f2f8;
+  --bg-primary: #e8ecf5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f0f0f8;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(129, 140, 248, 0.12);
+  --glass-blur: blur(20px);
   --text-primary: #1a1a2e;
   --text-secondary: #4a4a6a;
-  --text-muted: #8a8aaa;
-  --shadow-glow: 0 0 40px rgba(129, 140, 248, 0.1);
+  --text-muted: #7a7a9a;
+  --shadow-glow: 0 0 40px rgba(129, 140, 248, 0.15);
+  --accent-gradient: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b);
+  --color-capture: #d946ef;
+  --color-dev: #0d9488;
+  --success: #059669;
+  --warning: #d97706;
+  --error: #dc2626;
 }
+
+[data-theme="light"] .glass-card {
+  box-shadow: 0 4px 24px rgba(99, 102, 241, 0.06), 0 1px 3px rgba(0,0,0,0.04);
+}
+
+[data-theme="light"] .glass-card:hover {
+  box-shadow: 0 8px 40px rgba(99, 102, 241, 0.12), 0 2px 6px rgba(0,0,0,0.06);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+[data-theme="light"] .orb-1 { background: linear-gradient(135deg, #818cf8, #c084fc); opacity: 0.12; }
+[data-theme="light"] .orb-2 { background: linear-gradient(135deg, #ec4899, #f97316); opacity: 0.08; }
+[data-theme="light"] .orb-3 { background: linear-gradient(135deg, #06b6d4, #10b981); opacity: 0.1; }
+
+[data-theme="light"] .navbar.scrolled {
+  background: rgba(240, 242, 248, 0.85);
+  border-bottom-color: rgba(99, 102, 241, 0.08);
+}
+
+[data-theme="light"] .btn-primary {
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.25);
+}
+
+[data-theme="light"] .editor-window,
+[data-theme="light"] .ew-canvas {
+  background: #f8f9fc;
+}
+[data-theme="light"] .ew-titlebar,
+[data-theme="light"] .ew-statusbar { background: #eef0f6; }
+
+[data-theme="light"] .terminal-line.error { background: rgba(220,38,38,0.06); }
+[data-theme="light"] .terminal-line.warning { background: rgba(217,119,6,0.06); }
+[data-theme="light"] .terminal-line.info { background: rgba(13,148,136,0.06); }
+[data-theme="light"] .terminal-line.success { background: rgba(5,150,105,0.06); }
+
+[data-theme="light"] .section-dark {
+  background: linear-gradient(180deg, rgba(232,236,245,0.5) 0%, #fff 50%, rgba(232,236,245,0.5) 100%);
+}
+
+[data-theme="light"] .stats-bar { background: #fff; }
+
+[data-theme="light"] .footer { background: #e8ecf5; }
 
 /* ── Typography ────────────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
@@ -2875,6 +2924,31 @@ button:focus:not(:focus-visible),
 a:focus:not(:focus-visible) {
   outline: none;
 }
+
+/* ── Vitals Refresh Button ────────────────────────────────── */
+.vitals-refresh {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.vitals-refresh:hover { background: rgba(255,255,255,0.06); color: var(--accent-primary); }
+.vitals-refresh.spinning svg { animation: spinOnce 0.6s ease; }
+@keyframes spinOnce { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+.vital { cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.vital:hover { transform: translateY(-2px); }
+.vital:active { transform: scale(0.95); }
+
+/* ── Back Link ────────────────────────────────────────────── */
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.85rem; color: var(--text-muted);
+  transition: color 0.2s;
+}
+.back-link:hover { color: var(--accent-primary); }
 
 /* ══════════════════════════════════════════════════════════════
    PATCH: Missing styles for HTML/CSS class mismatches

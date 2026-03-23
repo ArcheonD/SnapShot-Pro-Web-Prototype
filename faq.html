@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ — Snapshot Pro</title>
+    <meta name="description" content="Frequently asked questions about Snapshot Pro, the professional browser screenshot tool.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="17" cy="7" r="1.5" fill="currentColor"/></svg>
+                <span>Snapshot Pro</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#features" class="nav-link">Features</a>
+                <a href="index.html#editor" class="nav-link">Editor</a>
+                <a href="index.html#devtools" class="nav-link">Dev Tools</a>
+                <a href="index.html#download" class="nav-link">Download</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="theme-icon sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="theme-icon moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a href="index.html#download" class="btn btn-primary btn-sm nav-cta">Add to Chrome</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top:120px;">
+        <div class="container container-narrow">
+            <div class="section-header-centered">
+                <a href="index.html" class="back-link" data-reveal="down">&larr; Back to Home</a>
+                <h1 class="section-title" data-reveal="up" data-reveal-delay="50" style="margin-top:16px;">Frequently Asked Questions</h1>
+                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">Everything you need to know about Snapshot Pro.</p>
+            </div>
+
+            <div class="faq-list" data-reveal="up" data-reveal-delay="150">
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">Is Snapshot Pro really free?</summary>
+                    <div class="faq-answer"><p>Yes, completely free. No premium tier, no feature gating, no ads. The full feature set is available to everyone.</p></div>
+                </details>
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">Does it work on Edge and other Chromium browsers?</summary>
+                    <div class="faq-answer"><p>Yes! Snapshot Pro works on Chrome, Edge, Brave, Opera, and any Chromium-based browser. Install it from the Chrome Web Store.</p></div>
+                </details>
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">Are my screenshots uploaded anywhere?</summary>
+                    <div class="faq-answer"><p>Never. All processing happens 100% locally in your browser. The only time data leaves your device is if you explicitly choose to upload to Google Drive, OneDrive, or create a GitHub issue.</p></div>
+                </details>
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">Can I capture pages that require login?</summary>
+                    <div class="faq-answer"><p>Absolutely. Since Snapshot Pro runs as a browser extension, it captures exactly what you see — including authenticated pages, dashboards, and admin panels.</p></div>
+                </details>
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">What about pages with lazy-loaded content?</summary>
+                    <div class="faq-answer"><p>The full-page scroll capture pre-scrolls the page to trigger lazy-loaded images and content before starting the actual capture. It also handles fixed headers, sticky elements, and infinite scroll pages.</p></div>
+                </details>
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">How is this different from the built-in screenshot tools?</summary>
+                    <div class="faq-answer"><p>Chrome DevTools can capture screenshots, but Snapshot Pro adds 7 capture modes, a full annotation editor with layers, developer diagnostics, cloud uploads, keyboard shortcuts, and a privacy-first architecture. It's the difference between a utility and a professional tool.</p></div>
+                </details>
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">Can I use it for automated testing?</summary>
+                    <div class="faq-answer"><p>Snapshot Pro is designed as an interactive tool, not for CI/CD automation. For automated screenshot testing, consider tools like Playwright or Puppeteer. Snapshot Pro excels at on-demand captures with rich annotation and developer context.</p></div>
+                </details>
+                <details class="faq-item glass-card">
+                    <summary class="faq-question">How do I report bugs or request features?</summary>
+                    <div class="faq-answer"><p>You can reach us at doubtletgo@gmail.com or use the Dev Snapshot feature with GitHub Issue Sync to create bug reports directly from the extension with full diagnostic context attached.</p></div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container" style="text-align:center;padding:24px 0;">
+            <p style="color:var(--text-muted);font-size:0.85rem;">Designed &amp; Developed by <strong style="color:var(--text-secondary)">BornArtless</strong> &amp; <strong style="color:var(--text-secondary)">ArcheonD</strong></p>
+        </div>
+    </footer>
+
+    <script src="js/scroll-engine.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -195,7 +195,91 @@
         termObserver.observe(terminalBody);
     }
 
-    // (Testimonials carousel removed)
+    // ---- FORCE DARK THEME TOGGLE (dev section) ----
+    const forceDarkToggle = document.getElementById('forceDarkToggle');
+    if (forceDarkToggle) {
+        forceDarkToggle.addEventListener('click', () => {
+            const isOn = forceDarkToggle.classList.contains('on');
+            if (isOn) {
+                // Turning off dark = switch to light
+                setTheme('light');
+            } else {
+                // Turning on dark
+                setTheme('dark');
+            }
+            // The toggle visual is handled by the generic toggle handler in interactions.js
+        });
+    }
+
+    // ---- INTERACTIVE VITALS — click to randomize, refresh button ----
+    function randomizeVitals() {
+        const ranges = {
+            vitalLCP: { min: 0.8, max: 4.5, suffix: 's', decimals: 1, goodMax: 2.5, warnMax: 4 },
+            vitalFID: { min: 10, max: 350, suffix: 'ms', decimals: 0, goodMax: 100, warnMax: 300 },
+            vitalCLS: { min: 0.01, max: 0.35, suffix: '', decimals: 2, goodMax: 0.1, warnMax: 0.25 },
+            vitalRAM: { min: 8, max: 120, suffix: ' MB', decimals: 0, goodMax: 50, warnMax: 90 }
+        };
+
+        Object.entries(ranges).forEach(([id, r]) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+
+            const newVal = r.min + Math.random() * (r.max - r.min);
+            const duration = 800;
+            const startVal = parseFloat(el.textContent) || 0;
+            const start = performance.now();
+
+            // Update ring color
+            const ring = el.closest('.vital')?.querySelector('.vital-ring-fill');
+            let statusClass = 'good';
+            if (newVal > r.warnMax) statusClass = 'poor';
+            else if (newVal > r.goodMax) statusClass = 'warn';
+
+            el.className = 'vital-value ' + statusClass;
+
+            if (ring) {
+                const colors = { good: 'var(--success)', warn: 'var(--warning)', poor: 'var(--error)' };
+                ring.style.stroke = colors[statusClass];
+                // Update ring fill
+                const pct = id === 'vitalRAM'
+                    ? Math.max(0, 1 - newVal / 150)
+                    : Math.max(0, 1 - (newVal - r.min) / (r.max - r.min));
+                const circumference = 97.4;
+                ring.style.transition = 'stroke-dashoffset 0.8s ease';
+                ring.style.strokeDashoffset = circumference * (1 - pct);
+            }
+
+            function tick(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = startVal + (newVal - startVal) * eased;
+                el.textContent = current.toFixed(r.decimals) + r.suffix;
+                if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        });
+    }
+
+    // Refresh button
+    const vitalsRefreshBtn = document.getElementById('vitalsRefresh');
+    if (vitalsRefreshBtn) {
+        vitalsRefreshBtn.addEventListener('click', () => {
+            vitalsRefreshBtn.classList.add('spinning');
+            setTimeout(() => vitalsRefreshBtn.classList.remove('spinning'), 600);
+            randomizeVitals();
+        });
+    }
+
+    // Click individual vital to randomize just that one
+    document.querySelectorAll('.vital').forEach(vital => {
+        vital.addEventListener('click', () => {
+            const valEl = vital.querySelector('.vital-value');
+            if (valEl && vitalsRefreshBtn) {
+                randomizeVitals(); // randomize all on any click for simplicity
+            }
+        });
+    });
 
     // ---- FAQ ACCORDION ----
     const faqItems = document.querySelectorAll('.faq-item');

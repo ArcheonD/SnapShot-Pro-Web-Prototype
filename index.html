@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Snapshot Pro — The Ultimate Browser Screenshot Tool</title>
-    <meta name="description" content="Capture, annotate, and share screenshots with 7 capture modes, a full canvas editor, developer diagnostics, and cloud uploads. Free Chrome & Edge extension.">
+    <meta name="description" content="Capture, annotate, and share screenshots with 7 capture modes, a full canvas editor, developer diagnostics, and cloud uploads. Chrome & Edge extension.">
     <meta property="og:title" content="Snapshot Pro — Screenshots, Reimagined">
     <meta property="og:description" content="The ultimate browser screenshot tool. 7 capture modes, 13+ editor tools, developer diagnostics, cloud uploads.">
     <meta property="og:type" content="website">
@@ -64,8 +64,7 @@
                 <a href="#features" class="nav-link">Features</a>
                 <a href="#editor" class="nav-link">Editor</a>
                 <a href="#devtools" class="nav-link">Dev Tools</a>
-                <a href="#compare" class="nav-link">Compare</a>
-                <a href="#download" class="nav-link">Download</a>
+                                <a href="#download" class="nav-link">Download</a>
             </div>
             <div class="nav-actions">
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
@@ -88,8 +87,7 @@
         <a href="#features" class="mobile-nav-link">Features</a>
         <a href="#editor" class="mobile-nav-link">Editor</a>
         <a href="#devtools" class="mobile-nav-link">Dev Tools</a>
-        <a href="#compare" class="mobile-nav-link">Compare</a>
-        <a href="#download" class="mobile-nav-link">Download</a>
+                <a href="#download" class="mobile-nav-link">Download</a>
         <a href="#download" class="btn btn-primary" style="width:100%;text-align:center;margin-top:12px;">Add to Chrome</a>
     </div>
 
@@ -100,7 +98,7 @@
                 <div class="hero-badge-wrap" data-reveal="down" data-reveal-delay="0">
                     <span class="badge hero-badge glow-border">
                         <span class="badge-dot pulse"></span>
-                        v4.1.1 — Free & Open Source
+                        v4.1.1 — Professional Screenshot Tool
                     </span>
                 </div>
                 <h1 class="hero-title" data-reveal="up" data-reveal-delay="100">
@@ -116,7 +114,7 @@
                 <div class="hero-ctas" data-reveal="up" data-reveal-delay="300">
                     <a href="#download" class="btn btn-primary btn-lg magnetic-btn confetti-trigger">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span>Add to Chrome — It's Free</span>
+                        <span>Add to Chrome</span>
                     </a>
                     <a href="#features" class="btn btn-secondary btn-lg magnetic-btn">
                         <span>Explore Features</span>
@@ -130,7 +128,7 @@
                     </div>
                     <div class="trust-badge">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-                        <span>100% Free</span>
+                        <span>Completely Free</span>
                     </div>
                     <div class="trust-badge">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
@@ -552,7 +550,7 @@
                 <div class="glass-card dev-env-card" data-reveal="left" data-reveal-delay="100">
                     <h3 class="card-title">Environment Simulation</h3>
                     <div class="env-toggles">
-                        <div class="env-toggle"><span>Force Dark Theme</span><div class="toggle-switch on"><div class="toggle-knob"></div></div></div>
+                        <div class="env-toggle"><span>Force Dark Theme</span><div class="toggle-switch on" id="forceDarkToggle"><div class="toggle-knob"></div></div></div>
                         <div class="env-toggle"><span>Mobile Emulation</span><div class="toggle-switch"><div class="toggle-knob"></div></div></div>
                         <div class="env-toggle"><span>Disable JavaScript</span><div class="toggle-switch"><div class="toggle-knob"></div></div></div>
                         <div class="env-toggle"><span>Bypass Cache</span><div class="toggle-switch on"><div class="toggle-knob"></div></div></div>
@@ -561,7 +559,12 @@
 
                 <!-- Vitals -->
                 <div class="glass-card dev-vitals-card" data-reveal="right" data-reveal-delay="100">
-                    <h3 class="card-title">Live Web Vitals</h3>
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                        <h3 class="card-title">Live Web Vitals</h3>
+                        <button class="vitals-refresh" id="vitalsRefresh" title="Simulate new page load">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        </button>
+                    </div>
                     <div class="vitals-grid">
                         <div class="vital">
                             <div class="vital-ring" style="--ring-color: var(--success); --ring-pct: 85%">
@@ -597,114 +600,6 @@
         </div>
     </section>
 
-    <!-- ===================== COMPARISON TABLE ===================== -->
-    <section class="section section-dark" id="compare">
-        <div class="container">
-            <div class="section-header-centered">
-                <span class="section-badge" style="--badge-color: var(--accent-primary)" data-reveal="down">Compare</span>
-                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">Why Snapshot Pro?</h2>
-                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">See how Snapshot Pro stacks up against the most popular screenshot tools.</p>
-            </div>
-
-            <div class="comparison-table-wrap" data-reveal="up" data-reveal-delay="150">
-                <table class="comparison-table">
-                    <thead>
-                        <tr>
-                            <th class="feature-col">Feature</th>
-                            <th class="tool-col highlight-col">
-                                <div class="tool-header">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="var(--accent-primary)" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="var(--accent-primary)"/><circle cx="17" cy="7" r="1.5" fill="var(--accent-primary)"/></svg>
-                                    Snapshot Pro
-                                </div>
-                            </th>
-                            <th class="tool-col">Lightshot</th>
-                            <th class="tool-col">ShareX</th>
-                            <th class="tool-col">Snagit</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Visible Area Capture</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                        </tr>
-                        <tr>
-                            <td>Freeform Capture</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                        </tr>
-                        <tr>
-                            <td>Full Page Scroll Capture</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                        </tr>
-                        <tr>
-                            <td>Element / DOM Inspector</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                        </tr>
-                        <tr>
-                            <td>Dev Snapshot (Console + Metrics)</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                        </tr>
-                        <tr>
-                            <td>Built-in Canvas Editor</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check partial">~</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                        </tr>
-                        <tr>
-                            <td>Layer System</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                        </tr>
-                        <tr>
-                            <td>Cloud Upload (Drive, OneDrive)</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check partial">~</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                        </tr>
-                        <tr>
-                            <td>GitHub Issue Integration</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                        </tr>
-                        <tr>
-                            <td>Privacy-First (100% Local)</td>
-                            <td class="highlight-col"><span class="check yes">&#10003;</span></td>
-                            <td><span class="check no">&#10005;</span></td>
-                            <td><span class="check yes">&#10003;</span></td>
-                            <td><span class="check partial">~</span></td>
-                        </tr>
-                        <tr>
-                            <td>Price</td>
-                            <td class="highlight-col"><strong class="free-tag">Free</strong></td>
-                            <td>Free</td>
-                            <td>Free</td>
-                            <td>$63/yr</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
 
     <!-- ===================== PRIVACY & DELIGHT ===================== -->
     <section class="section section-dark" id="privacy">
@@ -809,48 +704,12 @@
         </div>
     </section>
 
-    <!-- ===================== FAQ ===================== -->
-    <section class="section section-dark" id="faq">
-        <div class="container container-narrow">
-            <div class="section-header-centered">
-                <span class="section-badge" style="--badge-color: var(--color-layers)" data-reveal="down">FAQ</span>
-                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">Frequently Asked</h2>
-            </div>
-
-            <div class="faq-list" data-reveal="up" data-reveal-delay="100">
-                <details class="faq-item glass-card">
-                    <summary class="faq-question">Is Snapshot Pro really free?</summary>
-                    <div class="faq-answer"><p>Yes, completely free. No premium tier, no feature gating, no ads. The full feature set is available to everyone.</p></div>
-                </details>
-                <details class="faq-item glass-card">
-                    <summary class="faq-question">Does it work on Edge and other Chromium browsers?</summary>
-                    <div class="faq-answer"><p>Yes! Snapshot Pro works on Chrome, Edge, Brave, Opera, and any Chromium-based browser. Install it from the Chrome Web Store.</p></div>
-                </details>
-                <details class="faq-item glass-card">
-                    <summary class="faq-question">Are my screenshots uploaded anywhere?</summary>
-                    <div class="faq-answer"><p>Never. All processing happens 100% locally in your browser. The only time data leaves your device is if you explicitly choose to upload to Google Drive, OneDrive, or create a GitHub issue.</p></div>
-                </details>
-                <details class="faq-item glass-card">
-                    <summary class="faq-question">Can I capture pages that require login?</summary>
-                    <div class="faq-answer"><p>Absolutely. Since Snapshot Pro runs as a browser extension, it captures exactly what you see — including authenticated pages, dashboards, and admin panels.</p></div>
-                </details>
-                <details class="faq-item glass-card">
-                    <summary class="faq-question">What about pages with lazy-loaded content?</summary>
-                    <div class="faq-answer"><p>The full-page scroll capture pre-scrolls the page to trigger lazy-loaded images and content before starting the actual capture. It also handles fixed headers, sticky elements, and infinite scroll pages.</p></div>
-                </details>
-                <details class="faq-item glass-card">
-                    <summary class="faq-question">How is this different from the built-in screenshot tools?</summary>
-                    <div class="faq-answer"><p>Chrome DevTools can capture screenshots, but Snapshot Pro adds 7 capture modes, a full annotation editor with layers, developer diagnostics, cloud uploads, keyboard shortcuts, and a privacy-first architecture. It's the difference between a utility and a professional tool.</p></div>
-                </details>
-            </div>
-        </div>
-    </section>
 
     <!-- ===================== DOWNLOAD CTA ===================== -->
     <section class="section section-cta" id="download">
         <div class="container cta-container">
             <h2 class="section-title cta-title" data-reveal="scale" data-reveal-delay="0">
-                Start Capturing.<br><span class="gradient-text">It's Free.</span>
+                Start Capturing.<br><span class="gradient-text">Right Now.</span>
             </h2>
             <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">No account required. No tracking. Just install and go.</p>
             <div class="cta-buttons" data-reveal="up" data-reveal-delay="200">
@@ -868,7 +727,7 @@
                 <span class="cta-sep">&middot;</span>
                 <span>Manifest V3</span>
                 <span class="cta-sep">&middot;</span>
-                <span>MIT License</span>
+                <span>Privacy First</span>
             </div>
         </div>
     </section>
@@ -895,12 +754,12 @@
                     <h4>Resources</h4>
                     <a href="#privacy">Privacy</a>
                     <a href="#shortcuts">Shortcuts</a>
-                    <a href="#faq">FAQ</a>
+                    <a href="faq.html">FAQ</a>
                     <a href="mailto:doubtletgo@gmail.com">Contact</a>
                 </div>
                 <div class="footer-col">
                     <h4>Support</h4>
-                    <a href="#compare">Compare</a>
+                    <a href="faq.html">FAQ</a>
                     <a href="https://paypal.me/doubtlet" target="_blank" rel="noopener">Donate</a>
                     <a href="https://www.doubtlet.com/" target="_blank" rel="noopener">Website</a>
                 </div>
