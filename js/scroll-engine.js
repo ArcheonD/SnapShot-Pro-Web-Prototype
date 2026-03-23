@@ -1,6 +1,7 @@
 /* =============================================
-   SNAPSHOT PRO WEBSITE — Scroll Engine
-   Directional reveals, parallax, progress bar
+   SNAPSHOT PRO WEBSITE — Scroll Engine v2
+   Directional reveals with proper assembly,
+   parallax, progress bar
    ============================================= */
 
 (function () {
@@ -19,41 +20,56 @@
     }
 
     // ---- DIRECTIONAL SCROLL REVEALS ----
-    // Elements with data-reveal="up|down|left|right|scale|rotate"
+    // Uses IntersectionObserver with a lower threshold for earlier trigger
     const revealElements = document.querySelectorAll('[data-reveal]');
+
+    // Apply initial hidden state via JS to prevent FOUC
+    revealElements.forEach(el => {
+        const dir = el.dataset.reveal;
+        const transforms = {
+            up: 'translateY(60px)',
+            down: 'translateY(-60px)',
+            left: 'translateX(-80px)',
+            right: 'translateX(80px)',
+            scale: 'scale(0.8)',
+            rotate: 'rotate(-8deg) scale(0.85)'
+        };
+        el.style.opacity = '0';
+        el.style.transform = transforms[dir] || 'translateY(60px)';
+        el.style.transition = 'none'; // Prevent flash
+    });
+
+    // Force a reflow then enable transitions
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            revealElements.forEach(el => {
+                const duration = el.dataset.revealDuration || '0.8s';
+                el.style.transition = `opacity ${duration} cubic-bezier(0.16, 1, 0.3, 1), transform ${duration} cubic-bezier(0.16, 1, 0.3, 1)`;
+            });
+        });
+    });
 
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                const delay = parseInt(entry.target.dataset.revealDelay || '0', 10);
+                const el = entry.target;
+                const delay = parseInt(el.dataset.revealDelay || '0', 10);
+
                 setTimeout(() => {
-                    entry.target.classList.add('visible');
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                    el.classList.add('visible');
                 }, delay);
-                revealObserver.unobserve(entry.target);
+
+                revealObserver.unobserve(el);
             }
         });
     }, {
-        threshold: 0.08,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: 0.05,
+        rootMargin: '0px 0px -30px 0px'
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
-
-    // ---- PARALLAX LAYERS ----
-    // Elements with data-parallax="speed" move on scroll
-    const parallaxEls = document.querySelectorAll('[data-parallax]');
-
-    function updateParallax() {
-        const scrollY = window.scrollY;
-        parallaxEls.forEach(el => {
-            const speed = parseFloat(el.dataset.parallax) || 0.1;
-            const rect = el.getBoundingClientRect();
-            const centerY = rect.top + rect.height / 2;
-            const viewCenter = window.innerHeight / 2;
-            const offset = (centerY - viewCenter) * speed;
-            el.style.transform = `translateY(${offset}px)`;
-        });
-    }
 
     // ---- SCROLL EVENT (throttled via rAF) ----
     let ticking = false;
@@ -62,7 +78,6 @@
         if (!ticking) {
             requestAnimationFrame(() => {
                 updateProgress();
-                updateParallax();
                 ticking = false;
             });
             ticking = true;

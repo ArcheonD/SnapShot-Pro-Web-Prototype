@@ -195,105 +195,7 @@
         termObserver.observe(terminalBody);
     }
 
-    // ---- TESTIMONIALS CAROUSEL ----
-    const track = document.getElementById('carouselTrack');
-    const prevBtn = document.getElementById('carouselPrev');
-    const nextBtn = document.getElementById('carouselNext');
-    const dotsContainer = document.getElementById('carouselDots');
-
-    if (track && prevBtn && nextBtn && dotsContainer) {
-        const cards = track.querySelectorAll('.testimonial-card');
-        let currentSlide = 0;
-        let cardWidth = 0;
-        let visibleCards = 1;
-        let maxSlide = 0;
-        let autoPlayTimer;
-
-        function calculateDimensions() {
-            const containerWidth = track.parentElement.offsetWidth;
-            const gap = 24;
-
-            if (window.innerWidth >= 1024) {
-                visibleCards = 3;
-            } else if (window.innerWidth >= 640) {
-                visibleCards = 2;
-            } else {
-                visibleCards = 1;
-            }
-
-            cardWidth = (containerWidth - gap * (visibleCards - 1)) / visibleCards;
-            cards.forEach(card => {
-                card.style.minWidth = cardWidth + 'px';
-                card.style.maxWidth = cardWidth + 'px';
-            });
-
-            maxSlide = Math.max(0, cards.length - visibleCards);
-
-            // Rebuild dots
-            dotsContainer.innerHTML = '';
-            for (let i = 0; i <= maxSlide; i++) {
-                const dot = document.createElement('button');
-                dot.className = 'carousel-dot' + (i === currentSlide ? ' active' : '');
-                dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-                dot.addEventListener('click', () => goToSlide(i));
-                dotsContainer.appendChild(dot);
-            }
-        }
-
-        function goToSlide(index) {
-            currentSlide = Math.max(0, Math.min(index, maxSlide));
-            const gap = 24;
-            const offset = currentSlide * (cardWidth + gap);
-            track.style.transform = `translateX(-${offset}px)`;
-
-            // Update dots
-            dotsContainer.querySelectorAll('.carousel-dot').forEach((dot, i) => {
-                dot.classList.toggle('active', i === currentSlide);
-            });
-
-            resetAutoPlay();
-        }
-
-        prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
-        nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
-
-        function resetAutoPlay() {
-            clearInterval(autoPlayTimer);
-            autoPlayTimer = setInterval(() => {
-                goToSlide(currentSlide >= maxSlide ? 0 : currentSlide + 1);
-            }, 5000);
-        }
-
-        // Touch/swipe support
-        let touchStartX = 0;
-        let touchEndX = 0;
-
-        track.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        track.addEventListener('touchend', (e) => {
-            touchEndX = e.changedTouches[0].screenX;
-            const diff = touchStartX - touchEndX;
-            if (Math.abs(diff) > 50) {
-                if (diff > 0) goToSlide(currentSlide + 1);
-                else goToSlide(currentSlide - 1);
-            }
-        }, { passive: true });
-
-        calculateDimensions();
-        resetAutoPlay();
-
-        // Recalculate on resize
-        let resizeTimer;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                calculateDimensions();
-                goToSlide(Math.min(currentSlide, maxSlide));
-            }, 200);
-        });
-    }
+    // (Testimonials carousel removed)
 
     // ---- FAQ ACCORDION ----
     const faqItems = document.querySelectorAll('.faq-item');
@@ -378,33 +280,75 @@
 
     // ---- HERO MOCKUP TOOL CYCLING ----
     const mockTools = document.querySelectorAll('.mockup-tool[data-tool-mock]');
-    const mockAnnotations = document.querySelectorAll('.mockup-annotation[data-mock-ann]');
-    let mockToolIndex = 0;
+    const mockAnns = document.querySelectorAll('.mockup-annotation[data-mock-ann]');
+    let mockIdx = 0;
 
-    function cycleMockTool() {
-        const tools = Array.from(mockTools);
-        if (tools.length === 0) return;
+    if (mockTools.length > 0) {
+        function cycleMock() {
+            const tools = Array.from(mockTools);
+            tools.forEach(t => t.classList.remove('active'));
+            mockAnns.forEach(a => a.style.opacity = '0.1');
 
-        // Deactivate all
-        tools.forEach(t => t.classList.remove('active'));
-        mockAnnotations.forEach(a => a.style.opacity = '0.1');
+            const cur = tools[mockIdx];
+            cur.classList.add('active');
+            const name = cur.dataset.toolMock;
 
-        // Activate current
-        const current = tools[mockToolIndex];
-        current.classList.add('active');
-        const toolName = current.dataset.toolMock;
+            mockAnns.forEach(a => {
+                if (a.dataset.mockAnn === name) a.style.opacity = '1';
+            });
 
-        // Show matching annotation
-        mockAnnotations.forEach(a => {
-            if (a.dataset.mockAnn === toolName) {
-                a.style.opacity = '1';
-            }
-        });
-
-        mockToolIndex = (mockToolIndex + 1) % tools.length;
+            mockIdx = (mockIdx + 1) % tools.length;
+        }
+        setInterval(cycleMock, 2500);
     }
 
-    // Cycle every 2.5s
-    setInterval(cycleMockTool, 2500);
+    // ---- EDITOR WINDOW TOOL AUTO-CYCLE ----
+    const ewToolsAuto = document.querySelectorAll('.ew-tool[data-tool]');
+    const ewAnnMap = {
+        pen: ['annHighlight'],
+        arrow: ['annArrow'],
+        rectangle: ['annRect'],
+        circle: ['annCircle'],
+        text: ['annText'],
+        highlight: ['annHighlight'],
+        blur: ['annBlur'],
+        crop: [],
+        stamps: ['annArrow', 'annText']
+    };
+    const allEwIds = ['annArrow', 'annRect', 'annText', 'annBlur', 'annHighlight', 'annCircle'];
+    let ewAutoIdx = 0;
+    let ewAutoTimer;
+
+    function ewAutoCycle() {
+        const tools = Array.from(ewToolsAuto);
+        if (tools.length === 0) return;
+
+        tools.forEach(t => t.classList.remove('active'));
+        const cur = tools[ewAutoIdx];
+        cur.classList.add('active');
+
+        const tool = cur.dataset.tool;
+        const vis = ewAnnMap[tool] || [];
+
+        allEwIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.style.opacity = vis.includes(id) ? '1' : '0.08';
+            el.style.transform = vis.includes(id) ? 'scale(1)' : 'scale(0.95)';
+        });
+
+        ewAutoIdx = (ewAutoIdx + 1) % tools.length;
+    }
+
+    // Start auto-cycling, pause when user clicks a tool
+    if (ewToolsAuto.length > 0) {
+        ewAutoTimer = setInterval(ewAutoCycle, 3000);
+
+        ewToolsAuto.forEach(btn => {
+            btn.addEventListener('click', () => {
+                clearInterval(ewAutoTimer); // Stop auto-cycle on manual click
+            });
+        });
+    }
 
 })();
