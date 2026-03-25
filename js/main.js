@@ -224,8 +224,8 @@
         function updateTerminalOnScroll() {
             const rect = terminalBody.getBoundingClientRect();
             const progress = 1 - (rect.top / window.innerHeight);
-            // Map progress 0.3-1.2 to 0-1
-            const normalized = Math.max(0, Math.min(1, (progress - 0.3) / 0.9));
+            // Map progress 0.15-0.75 to 0-1 (wider range = finishes sooner)
+            const normalized = Math.max(0, Math.min(1, (progress - 0.15) / 0.6));
 
             // How many lines should be fully visible
             const totalLines = lineTexts.length;

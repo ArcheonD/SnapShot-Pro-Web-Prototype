@@ -143,17 +143,34 @@ select {
 
 [data-theme="light"] .orb-1 {
   background: linear-gradient(135deg, #818cf8, #c084fc);
-  opacity: 0.12;
+  opacity: 0.06;
 }
 
 [data-theme="light"] .orb-2 {
   background: linear-gradient(135deg, #ec4899, #f97316);
-  opacity: 0.08;
+  opacity: 0.04;
 }
 
 [data-theme="light"] .orb-3 {
   background: linear-gradient(135deg, #06b6d4, #10b981);
-  opacity: 0.1;
+  opacity: 0.05;
+}
+
+[data-theme="light"] .cursor-glow {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.04) 0%, transparent 70%);
+}
+
+[data-theme="light"] .noise-overlay {
+  opacity: 0.015;
+}
+
+[data-theme="light"] .floating-badge {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .mockup-glow,
+[data-theme="light"] .hero-glow {
+  opacity: 0.4;
 }
 
 [data-theme="light"] .navbar.scrolled {
@@ -993,14 +1010,11 @@ kbd {
   background: var(--bg-primary);
   border-radius: var(--radius-sm);
   overflow: hidden;
+  padding: 16px;
 }
 
 .mockup-annotation {
   position: absolute;
-  top: 20%;
-  left: 15%;
-  width: 70%;
-  height: 50%;
   border: 2px dashed var(--accent-primary);
   border-radius: var(--radius-sm);
   opacity: 0.6;
@@ -1047,26 +1061,26 @@ kbd {
 }
 
 .fb-1 {
-  top: -14%;
-  left: 10%;
+  top: -16%;
+  left: -5%;
   animation: floatBadge1 5s ease-in-out infinite;
 }
 
 .fb-2 {
-  bottom: -12%;
-  left: 5%;
+  bottom: -16%;
+  left: 0%;
   animation: floatBadge2 6s ease-in-out infinite;
 }
 
 .fb-3 {
-  top: -14%;
-  right: 10%;
+  top: -16%;
+  right: -5%;
   animation: floatBadge3 7s ease-in-out infinite;
 }
 
 .fb-4 {
-  bottom: -12%;
-  right: 5%;
+  bottom: -16%;
+  right: 0%;
   animation: floatBadge4 5.5s ease-in-out infinite;
 }
 
@@ -3729,38 +3743,39 @@ kbd.card-shortcut {
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 8px;
+  padding: 10px 16px;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
-  border-radius: 8px;
-  font-size: 0.7rem;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
   z-index: 5;
   will-change: transform;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .fb-1 {
-  top: -14%;
-  left: 10%;
+  top: -16%;
+  left: -5%;
 }
 
 .fb-2 {
-  bottom: -12%;
-  left: 5%;
+  bottom: -16%;
+  left: 0%;
 }
 
 .fb-3 {
-  top: -14%;
-  right: 10%;
+  top: -16%;
+  right: -5%;
 }
 
 .fb-4 {
-  bottom: -12%;
-  right: 5%;
+  bottom: -16%;
+  right: 0%;
 }
 
 /* ── Scroll Indicator ─────────────────────────────────────── */
@@ -3816,33 +3831,33 @@ kbd.card-shortcut {
 }
 
 .m-arrow {
-  top: 25%;
-  left: 12%;
+  top: 22%;
+  left: 8%;
 }
 
 .m-rect {
-  top: 45%;
-  left: 25%;
-  width: 70px;
-  height: 45px;
+  bottom: 18%;
+  left: 10%;
+  width: 55px;
+  height: 35px;
   border: 2px solid var(--color-shape);
   border-radius: 4px;
 }
 
 .m-blur {
-  bottom: 15%;
-  right: 12%;
-  width: 55px;
-  height: 30px;
+  bottom: 18%;
+  right: 10%;
+  width: 50px;
+  height: 25px;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(4px);
   border-radius: 4px;
 }
 
 .m-text {
-  top: 15%;
-  right: 12%;
-  font-size: 10px;
+  top: 12%;
+  right: 8%;
+  font-size: 9px;
   color: var(--color-typography);
   font-weight: 700;
   padding: 3px 8px;
@@ -3851,10 +3866,10 @@ kbd.card-shortcut {
 }
 
 .m-highlight {
-  bottom: 35%;
-  left: 15%;
-  width: 60px;
-  height: 12px;
+  top: 55%;
+  left: 35%;
+  width: 50px;
+  height: 10px;
   background: rgba(245, 158, 11, 0.25);
   border-radius: 2px;
 }
@@ -4058,14 +4073,16 @@ kbd.card-shortcut {
 /* Element / Inspector visual */
 .element-visual {
   overflow: hidden;
+  padding: 20px;
 }
 
 .inspector-mock {
   position: relative;
   height: 80px;
   display: flex;
-  gap: 12px;
+  gap: 16px;
   align-items: center;
+  padding: 12px;
 }
 
 .inspector-el {
