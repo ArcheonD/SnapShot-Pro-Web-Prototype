@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Snapshot Pro — The Ultimate Browser Screenshot Tool</title>
-    <meta name="description" content="Capture, annotate, and share screenshots with 7 capture modes, a full canvas editor, developer diagnostics, and cloud uploads. Chrome & Edge extension.">
+    <meta name="description"
+        content="Capture, annotate, and share screenshots with 7 capture modes, a full canvas editor, developer diagnostics, and cloud uploads. Chrome & Edge extension.">
     <meta property="og:title" content="Snapshot Pro — Screenshots, Reimagined">
-    <meta property="og:description" content="The ultimate browser screenshot tool. 7 capture modes, 13+ editor tools, developer diagnostics, cloud uploads.">
+    <meta property="og:description"
+        content="The ultimate browser screenshot tool. 7 capture modes, 13+ editor tools, developer diagnostics, cloud uploads.">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#0f0f1a">
 
@@ -19,10 +22,13 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <!-- Skip to content -->
     <a href="#hero" class="skip-link">Skip to content</a>
@@ -54,9 +60,9 @@
         <div class="nav-container">
             <a href="#hero" class="nav-logo">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
-                    <circle cx="12" cy="12" r="4" fill="currentColor"/>
-                    <circle cx="17" cy="7" r="1.5" fill="currentColor"/>
+                    <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2" />
+                    <circle cx="12" cy="12" r="4" fill="currentColor" />
+                    <circle cx="17" cy="7" r="1.5" fill="currentColor" />
                 </svg>
                 <span>Snapshot Pro</span>
             </a>
@@ -64,16 +70,32 @@
                 <a href="#features" class="nav-link">Features</a>
                 <a href="#editor" class="nav-link">Editor</a>
                 <a href="#devtools" class="nav-link">Dev Tools</a>
-                                <a href="#download" class="nav-link">Download</a>
+                <a href="#download" class="nav-link">Download</a>
             </div>
             <div class="nav-actions">
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <svg class="theme-icon sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                    <svg class="theme-icon moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="theme-icon sun" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <svg class="theme-icon moon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
                 </button>
-                <a href="#download" class="btn btn-primary btn-sm nav-cta magnetic-btn">
+                <a href="https://chromewebstore.google.com/detail/snapshot-pro/olileojlplgilnapoghpnknkdhcailhk" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-cta magnetic-btn">
                     <span>Add to Chrome</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
                 </a>
             </div>
             <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation">
@@ -87,8 +109,9 @@
         <a href="#features" class="mobile-nav-link">Features</a>
         <a href="#editor" class="mobile-nav-link">Editor</a>
         <a href="#devtools" class="mobile-nav-link">Dev Tools</a>
-                <a href="#download" class="mobile-nav-link">Download</a>
-        <a href="#download" class="btn btn-primary" style="width:100%;text-align:center;margin-top:12px;">Add to Chrome</a>
+        <a href="#download" class="mobile-nav-link">Download</a>
+        <a href="#download" class="btn btn-primary" style="width:100%;text-align:center;margin-top:12px;">Add to
+            Chrome</a>
     </div>
 
     <!-- ===================== HERO ===================== -->
@@ -109,33 +132,62 @@
                     </span>
                 </h1>
                 <p class="hero-subtitle" data-reveal="up" data-reveal-delay="200">
-                    The ultimate browser screenshot tool. <strong>7 capture modes</strong>, a full canvas editor with <strong>13+ tools</strong>, developer diagnostics, cloud uploads, and an obsessive attention to detail.
+                    The ultimate browser screenshot tool. <strong>7 capture modes</strong>, a full canvas editor with
+                    <strong>13+ tools</strong>, developer diagnostics, cloud uploads, and an obsessive attention to
+                    detail.
                 </p>
                 <div class="hero-ctas" data-reveal="up" data-reveal-delay="300">
-                    <a href="#download" class="btn btn-primary btn-lg magnetic-btn confetti-trigger">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <a href="https://chromewebstore.google.com/detail/snapshot-pro/olileojlplgilnapoghpnknkdhcailhk" target="_blank" rel="noopener" class="btn btn-primary btn-lg magnetic-btn confetti-trigger">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
                         <span>Add to Chrome</span>
                     </a>
                     <a href="#features" class="btn btn-secondary btn-lg magnetic-btn">
                         <span>Explore Features</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
                     </a>
                 </div>
                 <div class="trust-badges" data-reveal="up" data-reveal-delay="400">
                     <div class="trust-badge">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
                         <span>Privacy First</span>
                     </div>
                     <div class="trust-badge">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-                        <span>Completely Free</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                            <line x1="9" y1="9" x2="9.01" y2="9" />
+                            <line x1="15" y1="9" x2="15.01" y2="9" />
+                        </svg>
+                        <span>Free to Use</span>
                     </div>
                     <div class="trust-badge">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M3 9h18" />
+                        </svg>
                         <span>Chrome & Edge</span>
                     </div>
                     <div class="trust-badge">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="8.5" cy="7" r="4" />
+                            <line x1="20" y1="8" x2="20" y2="14" />
+                            <line x1="23" y1="11" x2="17" y2="11" />
+                        </svg>
                         <span>No Account Required</span>
                     </div>
                 </div>
@@ -143,19 +195,36 @@
             <div class="hero-visual" data-reveal="scale" data-reveal-delay="200">
                 <!-- Floating Badges -->
                 <div class="floating-badge fb-1" data-float-speed="1.2">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-capture)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="var(--color-capture)"/><path d="M21 15l-5-5L5 21"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-capture)"
+                        stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" fill="var(--color-capture)" />
+                        <path d="M21 15l-5-5L5 21" />
+                    </svg>
                     <span>Select Area</span>
                 </div>
                 <div class="floating-badge fb-2" data-float-speed="0.8">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-fill)" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-dasharray="2 3"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-fill)"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" stroke-dasharray="2 3" />
+                    </svg>
                     <span>Blur</span>
                 </div>
                 <div class="floating-badge fb-3" data-float-speed="1.5">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-dev)" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-dev)"
+                        stroke-width="2">
+                        <polyline points="4 17 10 11 4 5" />
+                        <line x1="12" y1="19" x2="20" y2="19" />
+                    </svg>
                     <span>Dev Snapshot</span>
                 </div>
                 <div class="floating-badge fb-4" data-float-speed="1.0">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-typography)" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-typography)"
+                        stroke-width="2">
+                        <polyline points="4 7 4 4 20 4 20 7" />
+                        <line x1="9" y1="20" x2="15" y2="20" />
+                        <line x1="12" y1="4" x2="12" y2="20" />
+                    </svg>
                     <span>Text Tool</span>
                 </div>
 
@@ -171,17 +240,27 @@
                         </div>
                         <div class="mockup-body">
                             <div class="mockup-toolbar">
-                                <div class="mockup-tool active" data-tool-mock="pen" style="--tool-color: var(--color-stroke)"></div>
-                                <div class="mockup-tool" data-tool-mock="arrow" style="--tool-color: var(--color-actions)"></div>
-                                <div class="mockup-tool" data-tool-mock="rect" style="--tool-color: var(--color-shape)"></div>
-                                <div class="mockup-tool" data-tool-mock="text" style="--tool-color: var(--color-typography)"></div>
-                                <div class="mockup-tool" data-tool-mock="blur" style="--tool-color: var(--color-fill)"></div>
-                                <div class="mockup-tool" data-tool-mock="crop" style="--tool-color: var(--color-transform)"></div>
+                                <div class="mockup-tool active" data-tool-mock="pen"
+                                    style="--tool-color: var(--color-stroke)"></div>
+                                <div class="mockup-tool" data-tool-mock="arrow"
+                                    style="--tool-color: var(--color-actions)"></div>
+                                <div class="mockup-tool" data-tool-mock="rect" style="--tool-color: var(--color-shape)">
+                                </div>
+                                <div class="mockup-tool" data-tool-mock="text"
+                                    style="--tool-color: var(--color-typography)"></div>
+                                <div class="mockup-tool" data-tool-mock="blur" style="--tool-color: var(--color-fill)">
+                                </div>
+                                <div class="mockup-tool" data-tool-mock="crop"
+                                    style="--tool-color: var(--color-transform)"></div>
                             </div>
                             <div class="mockup-canvas" id="heroCanvas">
                                 <div class="mockup-screenshot-bg"></div>
                                 <div class="mockup-annotation m-arrow" data-mock-ann="arrow">
-                                    <svg width="100" height="30"><line x1="5" y1="25" x2="85" y2="5" stroke="var(--color-actions)" stroke-width="2.5"/><polygon points="85,5 75,2 78,12" fill="var(--color-actions)"/></svg>
+                                    <svg width="100" height="30">
+                                        <line x1="5" y1="25" x2="85" y2="5" stroke="var(--color-actions)"
+                                            stroke-width="2.5" />
+                                        <polygon points="85,5 75,2 78,12" fill="var(--color-actions)" />
+                                    </svg>
                                 </div>
                                 <div class="mockup-annotation m-rect" data-mock-ann="rect"></div>
                                 <div class="mockup-annotation m-blur" data-mock-ann="blur"></div>
@@ -231,7 +310,8 @@
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat-item" data-reveal="up" data-reveal-delay="300">
-                    <span class="stat-number" data-count-to="0" data-count-suffix=" Servers" data-count-prefix="">0 Servers</span>
+                    <span class="stat-number" data-count-to="0" data-count-suffix=" Servers" data-count-prefix="">0
+                        Servers</span>
                     <span class="stat-label">Data Sent To</span>
                 </div>
             </div>
@@ -242,48 +322,72 @@
     <section class="section" id="features">
         <div class="container">
             <div class="section-header-centered">
-                <span class="section-badge" style="--badge-color: var(--color-capture)" data-reveal="down">Capture Modes</span>
+                <span class="section-badge" style="--badge-color: var(--color-capture)" data-reveal="down">Capture
+                    Modes</span>
                 <h2 class="section-title" data-reveal="up" data-reveal-delay="50">7 Ways to Capture</h2>
-                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">From instant one-click screenshots to intelligent full-page scroll stitching — pick the right mode for every situation.</p>
+                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">From instant one-click screenshots
+                    to intelligent full-page scroll stitching — pick the right mode for every situation.</p>
             </div>
 
             <div class="features-bento">
                 <!-- Row 1: 3 equal cards -->
-                <div class="glass-card bento-card bento-1" data-reveal="left" data-reveal-delay="0" style="--accent: var(--color-capture)">
+                <div class="glass-card bento-card bento-1" data-reveal="left" data-reveal-delay="0"
+                    style="--accent: var(--color-capture)">
                     <div class="card-icon-wrap">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M3 9h18M9 21V9" />
+                        </svg>
                     </div>
                     <h3 class="card-title">Visible Area</h3>
                     <p class="card-desc">Instant one-click capture of the current viewport. Zero delays.</p>
                     <kbd class="card-shortcut">Alt+Shift+S</kbd>
                 </div>
 
-                <div class="glass-card bento-card bento-2" data-reveal="up" data-reveal-delay="80" style="--accent: var(--color-stroke)">
+                <div class="glass-card bento-card bento-2" data-reveal="up" data-reveal-delay="80"
+                    style="--accent: var(--color-stroke)">
                     <div class="card-icon-wrap">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4M15 3h4M21 5v4M21 15v4M19 21h-4M9 21H5M3 19v-4M3 9V5"/><rect x="7" y="7" width="10" height="10" rx="1" stroke-dasharray="3 2"/></svg>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 3h4M15 3h4M21 5v4M21 15v4M19 21h-4M9 21H5M3 19v-4M3 9V5" />
+                            <rect x="7" y="7" width="10" height="10" rx="1" stroke-dasharray="3 2" />
+                        </svg>
                     </div>
                     <h3 class="card-title">Select Area</h3>
                     <p class="card-desc">Drag to define a custom region with pixel-perfect precision.</p>
                     <kbd class="card-shortcut">Alt+Shift+A</kbd>
                 </div>
 
-                <div class="glass-card bento-card bento-3" data-reveal="right" data-reveal-delay="0" style="--accent: var(--color-fill)">
+                <div class="glass-card bento-card bento-3" data-reveal="right" data-reveal-delay="0"
+                    style="--accent: var(--color-fill)">
                     <div class="card-icon-wrap">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-4 0-7 3-8 6s1 7 4 9 7 1 9-2 1-8-2-10-5-3-8-1"/></svg>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 3c-4 0-7 3-8 6s1 7 4 9 7 1 9-2 1-8-2-10-5-3-8-1" />
+                        </svg>
                     </div>
                     <h3 class="card-title">Freeform</h3>
                     <p class="card-desc">Draw any shape — get a pixel-perfect cutout matching your stroke.</p>
                 </div>
 
                 <!-- Row 2: 1 wide + 1 normal -->
-                <div class="glass-card bento-card bento-wide bento-4" data-reveal="left" data-reveal-delay="100" style="--accent: var(--color-shape)">
+                <div class="glass-card bento-card bento-wide bento-4" data-reveal="left" data-reveal-delay="100"
+                    style="--accent: var(--color-shape)">
                     <div class="bento-wide-inner">
                         <div class="card-icon-wrap">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h6"/><path d="M12 18v3M9 20l3 3 3-3"/></svg>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="4" y="2" width="16" height="20" rx="2" />
+                                <path d="M8 6h8M8 10h8M8 14h6" />
+                                <path d="M12 18v3M9 20l3 3 3-3" />
+                            </svg>
                         </div>
                         <div>
                             <h3 class="card-title">Full Page <span class="card-badge">Smart Scroll</span></h3>
-                            <p class="card-desc">Automatically scrolls and stitches the entire page into one seamless image. Retina/DPI-aware with configurable segments, scroll depth, and timeout. Handles lazy-loaded content and fixed elements.</p>
+                            <p class="card-desc">Automatically scrolls and stitches the entire page into one seamless
+                                image. Retina/DPI-aware with configurable segments, scroll depth, and timeout. Handles
+                                lazy-loaded content and fixed elements.</p>
                             <kbd class="card-shortcut">Alt+Shift+F</kbd>
                         </div>
                     </div>
@@ -297,32 +401,51 @@
                     </div>
                 </div>
 
-                <div class="glass-card bento-card bento-5" data-reveal="right" data-reveal-delay="100" style="--accent: var(--color-typography)">
+                <div class="glass-card bento-card bento-5" data-reveal="right" data-reveal-delay="100"
+                    style="--accent: var(--color-typography)">
                     <div class="card-icon-wrap">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
                     </div>
                     <h3 class="card-title">Delayed</h3>
                     <p class="card-desc">Countdown timer gives you time to arrange the perfect shot. 3s, 5s, or 10s.</p>
                 </div>
 
                 <!-- Row 3: 1 normal + 1 wide -->
-                <div class="glass-card bento-card bento-6" data-reveal="left" data-reveal-delay="150" style="--accent: var(--color-layers)">
+                <div class="glass-card bento-card bento-6" data-reveal="left" data-reveal-delay="150"
+                    style="--accent: var(--color-layers)">
                     <div class="card-icon-wrap">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="4 17 10 11 4 5" />
+                            <line x1="12" y1="19" x2="20" y2="19" />
+                        </svg>
                     </div>
                     <h3 class="card-title">Dev Snapshot</h3>
-                    <p class="card-desc">Screenshot + console errors + performance metrics + diagnostics, all in one.</p>
+                    <p class="card-desc">Screenshot + console errors + performance metrics + diagnostics, all in one.
+                    </p>
                     <kbd class="card-shortcut">Alt+Shift+D</kbd>
                 </div>
 
-                <div class="glass-card bento-card bento-wide bento-7" data-reveal="right" data-reveal-delay="150" style="--accent: var(--color-dev)">
+                <div class="glass-card bento-card bento-wide bento-7" data-reveal="right" data-reveal-delay="150"
+                    style="--accent: var(--color-dev)">
                     <div class="bento-wide-inner">
                         <div class="card-icon-wrap">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/></svg>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="5" y="5" width="14" height="14" rx="2" />
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M2 12h3M19 12h3M12 2v3M12 19v3" />
+                            </svg>
                         </div>
                         <div>
                             <h3 class="card-title">Element Capture <span class="card-badge">Smart Inspector</span></h3>
-                            <p class="card-desc">Click any DOM element to capture it. Live inspector tooltip with tag, classes, dimensions, font, and color. Multi-select with Shift, keyboard DOM navigation, and 10+ actions.</p>
+                            <p class="card-desc">Click any DOM element to capture it. Live inspector tooltip with tag,
+                                classes, dimensions, font, and color. Multi-select with Shift, keyboard DOM navigation,
+                                and 10+ actions.</p>
                         </div>
                     </div>
                     <div class="bento-visual element-visual">
@@ -345,15 +468,19 @@
     <section class="section section-dark" id="editor">
         <div class="container">
             <div class="section-header-centered">
-                <span class="section-badge" style="--badge-color: var(--color-fill)" data-reveal="down">Canvas Editor</span>
-                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">A Full Editor,<br><span class="gradient-text">Built In.</span></h2>
-                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">13+ annotation tools, a layer system, context-aware properties panel, undo/redo, and export to PNG, JPEG, WebP, or PDF.</p>
+                <span class="section-badge" style="--badge-color: var(--color-fill)" data-reveal="down">Canvas
+                    Editor</span>
+                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">A Full Editor,<br><span
+                        class="gradient-text">Built In.</span></h2>
+                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">13+ annotation tools, a layer
+                    system, context-aware properties panel, undo/redo, and export to PNG, JPEG, WebP, or PDF.</p>
             </div>
 
             <div class="editor-window" data-reveal="up" data-reveal-delay="150">
                 <!-- Window chrome -->
                 <div class="ew-titlebar">
-                    <div class="ew-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                    <div class="ew-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span
+                            class="dot dot-green"></span></div>
                     <span class="ew-title">Snapshot Pro Editor — screenshot_2026-03-23.png</span>
                     <div class="ew-actions">
                         <span class="ew-dim">1920 x 1080</span>
@@ -363,18 +490,50 @@
                 <div class="ew-body">
                     <!-- Toolbar -->
                     <div class="ew-toolbar">
-                        <button class="ew-tool active" data-tool="pen" title="Pen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></button>
-                        <button class="ew-tool" data-tool="arrow" title="Arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                        <button class="ew-tool active" data-tool="pen" title="Pen"><svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                            </svg></button>
+                        <button class="ew-tool" data-tool="arrow" title="Arrow"><svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg></button>
                         <div class="ew-tool-sep"></div>
-                        <button class="ew-tool" data-tool="rectangle" title="Rectangle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></button>
-                        <button class="ew-tool" data-tool="circle" title="Circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></button>
+                        <button class="ew-tool" data-tool="rectangle" title="Rectangle"><svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                            </svg></button>
+                        <button class="ew-tool" data-tool="circle" title="Circle"><svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                            </svg></button>
                         <div class="ew-tool-sep"></div>
-                        <button class="ew-tool" data-tool="text" title="Text"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="12" y1="4" x2="12" y2="20"/></svg></button>
-                        <button class="ew-tool" data-tool="highlight" title="Highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-                        <button class="ew-tool" data-tool="blur" title="Blur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-dasharray="2 3"/></svg></button>
+                        <button class="ew-tool" data-tool="text" title="Text"><svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="4 7 4 4 20 4 20 7" />
+                                <line x1="12" y1="4" x2="12" y2="20" />
+                            </svg></button>
+                        <button class="ew-tool" data-tool="highlight" title="Highlight"><svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                            </svg></button>
+                        <button class="ew-tool" data-tool="blur" title="Blur"><svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" stroke-dasharray="2 3" />
+                            </svg></button>
                         <div class="ew-tool-sep"></div>
-                        <button class="ew-tool" data-tool="crop" title="Crop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg></button>
-                        <button class="ew-tool" data-tool="stamps" title="Stamps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></button>
+                        <button class="ew-tool" data-tool="crop" title="Crop"><svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6.13 1L6 16a2 2 0 0 0 2 2h15" />
+                                <path d="M1 6.13L16 6a2 2 0 0 1 2 2v15" />
+                            </svg></button>
+                        <button class="ew-tool" data-tool="stamps" title="Stamps"><svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 6L9 17l-5-5" />
+                            </svg></button>
                     </div>
                     <!-- Canvas area -->
                     <div class="ew-canvas" id="editorCanvas">
@@ -382,7 +541,8 @@
                         <div class="ew-page-mock">
                             <div class="ew-page-nav">
                                 <div class="ew-page-logo"></div>
-                                <div class="ew-page-links"><span></span><span></span><span></span><span class="ew-page-btn"></span></div>
+                                <div class="ew-page-links"><span></span><span></span><span></span><span
+                                        class="ew-page-btn"></span></div>
                             </div>
                             <div class="ew-page-hero">
                                 <div class="ew-page-h1"></div>
@@ -398,7 +558,11 @@
                         </div>
                         <!-- Visible annotations overlaid -->
                         <div class="ew-ann ew-ann-arrow" id="annArrow">
-                            <svg width="160" height="60" viewBox="0 0 160 60"><path d="M15 50 Q70 8 140 20" stroke="#ef4444" stroke-width="3" fill="none" stroke-linecap="round"/><polygon points="140,20 128,14 132,28" fill="#ef4444"/></svg>
+                            <svg width="160" height="60" viewBox="0 0 160 60">
+                                <path d="M15 50 Q70 8 140 20" stroke="#ef4444" stroke-width="3" fill="none"
+                                    stroke-linecap="round" />
+                                <polygon points="140,20 128,14 132,28" fill="#ef4444" />
+                            </svg>
                         </div>
                         <div class="ew-ann ew-ann-rect" id="annRect"></div>
                         <div class="ew-ann ew-ann-text" id="annText">Bug found here!</div>
@@ -421,11 +585,19 @@
                         </div>
                         <div class="ew-prop-group">
                             <div class="ew-prop-label">Width</div>
-                            <div class="ew-prop-slider"><div class="ew-slider-track"><div class="ew-slider-fill" style="width:40%"></div></div></div>
+                            <div class="ew-prop-slider">
+                                <div class="ew-slider-track">
+                                    <div class="ew-slider-fill" style="width:40%"></div>
+                                </div>
+                            </div>
                         </div>
                         <div class="ew-prop-group">
                             <div class="ew-prop-label">Opacity</div>
-                            <div class="ew-prop-slider"><div class="ew-slider-track"><div class="ew-slider-fill" style="width:100%"></div></div></div>
+                            <div class="ew-prop-slider">
+                                <div class="ew-slider-track">
+                                    <div class="ew-slider-fill" style="width:100%"></div>
+                                </div>
+                            </div>
                         </div>
                         <div class="ew-prop-group">
                             <div class="ew-prop-label">Style</div>
@@ -462,9 +634,15 @@
                     <h4>Layer System</h4>
                     <p>Each annotation is a layer with opacity, rotation, flip, and z-ordering.</p>
                     <div class="layers-mock">
-                        <div class="layer-mock-row"><span class="layer-dot" style="background:var(--color-actions)"></span>Arrow <span class="layer-vis">&#128065;</span></div>
-                        <div class="layer-mock-row active"><span class="layer-dot" style="background:var(--color-shape)"></span>Rectangle <span class="layer-vis">&#128065;</span></div>
-                        <div class="layer-mock-row"><span class="layer-dot" style="background:var(--color-typography)"></span>Text <span class="layer-vis">&#128065;</span></div>
+                        <div class="layer-mock-row"><span class="layer-dot"
+                                style="background:var(--color-actions)"></span>Arrow <span
+                                class="layer-vis">&#128065;</span></div>
+                        <div class="layer-mock-row active"><span class="layer-dot"
+                                style="background:var(--color-shape)"></span>Rectangle <span
+                                class="layer-vis">&#128065;</span></div>
+                        <div class="layer-mock-row"><span class="layer-dot"
+                                style="background:var(--color-typography)"></span>Text <span
+                                class="layer-vis">&#128065;</span></div>
                     </div>
                 </div>
                 <div class="glass-card editor-feat-card" data-reveal="right" data-reveal-delay="0">
@@ -485,9 +663,12 @@
     <section class="section" id="devtools">
         <div class="container">
             <div class="section-header-centered">
-                <span class="section-badge" style="--badge-color: var(--color-dev)" data-reveal="down">Developer Suite</span>
-                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">Built for<br><span class="gradient-text">Developers.</span></h2>
-                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">Capture screenshots with console errors, performance metrics, and full diagnostic context — so bug reports actually make sense.</p>
+                <span class="section-badge" style="--badge-color: var(--color-dev)" data-reveal="down">Developer
+                    Suite</span>
+                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">Built for<br><span
+                        class="gradient-text">Developers.</span></h2>
+                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">Capture screenshots with console
+                    errors, performance metrics, and full diagnostic context — so bug reports actually make sense.</p>
             </div>
 
             <div class="dev-bento">
@@ -550,10 +731,26 @@
                 <div class="glass-card dev-env-card" data-reveal="left" data-reveal-delay="100">
                     <h3 class="card-title">Environment Simulation</h3>
                     <div class="env-toggles">
-                        <div class="env-toggle"><span>Force Dark Theme</span><div class="toggle-switch on" id="forceDarkToggle"><div class="toggle-knob"></div></div></div>
-                        <div class="env-toggle"><span>Mobile Emulation</span><div class="toggle-switch"><div class="toggle-knob"></div></div></div>
-                        <div class="env-toggle"><span>Disable JavaScript</span><div class="toggle-switch"><div class="toggle-knob"></div></div></div>
-                        <div class="env-toggle"><span>Bypass Cache</span><div class="toggle-switch on"><div class="toggle-knob"></div></div></div>
+                        <div class="env-toggle"><span>Force Dark Theme</span>
+                            <div class="toggle-switch on" id="forceDarkToggle">
+                                <div class="toggle-knob"></div>
+                            </div>
+                        </div>
+                        <div class="env-toggle"><span>Mobile Emulation</span>
+                            <div class="toggle-switch">
+                                <div class="toggle-knob"></div>
+                            </div>
+                        </div>
+                        <div class="env-toggle"><span>Disable JavaScript</span>
+                            <div class="toggle-switch">
+                                <div class="toggle-knob"></div>
+                            </div>
+                        </div>
+                        <div class="env-toggle"><span>Bypass Cache</span>
+                            <div class="toggle-switch on">
+                                <div class="toggle-knob"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -562,34 +759,62 @@
                     <div style="display:flex;align-items:center;justify-content:space-between;">
                         <h3 class="card-title">Live Web Vitals</h3>
                         <button class="vitals-refresh" id="vitalsRefresh" title="Simulate new page load">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="23 4 23 10 17 10" />
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                            </svg>
                         </button>
                     </div>
                     <div class="vitals-grid">
                         <div class="vital">
                             <div class="vital-ring" style="--ring-color: var(--success); --ring-pct: 85%">
-                                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"/><circle class="vital-ring-fill" cx="18" cy="18" r="15.5" fill="none" stroke="var(--ring-color)" stroke-width="3" stroke-dasharray="97.4" stroke-dashoffset="14.6" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg>
+                                <svg viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)"
+                                        stroke-width="3" />
+                                    <circle class="vital-ring-fill" cx="18" cy="18" r="15.5" fill="none"
+                                        stroke="var(--ring-color)" stroke-width="3" stroke-dasharray="97.4"
+                                        stroke-dashoffset="14.6" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                                </svg>
                             </div>
                             <span class="vital-label">LCP</span>
                             <span class="vital-value good" id="vitalLCP">0.0s</span>
                         </div>
                         <div class="vital">
                             <div class="vital-ring" style="--ring-color: var(--success); --ring-pct: 92%">
-                                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"/><circle class="vital-ring-fill" cx="18" cy="18" r="15.5" fill="none" stroke="var(--ring-color)" stroke-width="3" stroke-dasharray="97.4" stroke-dashoffset="7.8" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg>
+                                <svg viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)"
+                                        stroke-width="3" />
+                                    <circle class="vital-ring-fill" cx="18" cy="18" r="15.5" fill="none"
+                                        stroke="var(--ring-color)" stroke-width="3" stroke-dasharray="97.4"
+                                        stroke-dashoffset="7.8" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                                </svg>
                             </div>
                             <span class="vital-label">FID</span>
                             <span class="vital-value good" id="vitalFID">0ms</span>
                         </div>
                         <div class="vital">
                             <div class="vital-ring" style="--ring-color: var(--success); --ring-pct: 97%">
-                                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"/><circle class="vital-ring-fill" cx="18" cy="18" r="15.5" fill="none" stroke="var(--ring-color)" stroke-width="3" stroke-dasharray="97.4" stroke-dashoffset="2.9" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg>
+                                <svg viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)"
+                                        stroke-width="3" />
+                                    <circle class="vital-ring-fill" cx="18" cy="18" r="15.5" fill="none"
+                                        stroke="var(--ring-color)" stroke-width="3" stroke-dasharray="97.4"
+                                        stroke-dashoffset="2.9" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                                </svg>
                             </div>
                             <span class="vital-label">CLS</span>
                             <span class="vital-value good" id="vitalCLS">0.00</span>
                         </div>
                         <div class="vital">
                             <div class="vital-ring" style="--ring-color: var(--accent-primary); --ring-pct: 70%">
-                                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"/><circle class="vital-ring-fill" cx="18" cy="18" r="15.5" fill="none" stroke="var(--ring-color)" stroke-width="3" stroke-dasharray="97.4" stroke-dashoffset="29.2" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg>
+                                <svg viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)"
+                                        stroke-width="3" />
+                                    <circle class="vital-ring-fill" cx="18" cy="18" r="15.5" fill="none"
+                                        stroke="var(--ring-color)" stroke-width="3" stroke-dasharray="97.4"
+                                        stroke-dashoffset="29.2" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                                </svg>
                             </div>
                             <span class="vital-label">RAM</span>
                             <span class="vital-value" id="vitalRAM">0 MB</span>
@@ -608,32 +833,60 @@
                 <div class="col-left">
                     <span class="section-badge" style="--badge-color: var(--success)" data-reveal="left">Privacy</span>
                     <h2 class="section-title" data-reveal="left" data-reveal-delay="50">Privacy by Design</h2>
-                    <p class="section-subtitle" data-reveal="left" data-reveal-delay="100">Everything runs in your browser. No servers, no tracking, no compromises.</p>
+                    <p class="section-subtitle" data-reveal="left" data-reveal-delay="100">Everything runs in your
+                        browser. No servers, no tracking, no compromises.</p>
 
                     <div class="privacy-list">
                         <div class="privacy-item" data-reveal="left" data-reveal-delay="150">
-                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-                            <div><strong>100% Local Processing</strong><p>OCR, stitching, PDF — all on your device.</p></div>
+                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="var(--success)" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg></div>
+                            <div><strong>100% Local Processing</strong>
+                                <p>OCR, stitching, PDF — all on your device.</p>
+                            </div>
                         </div>
                         <div class="privacy-item" data-reveal="left" data-reveal-delay="200">
-                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line x1="1" y1="1" x2="23" y2="23"/></svg></div>
-                            <div><strong>Zero Data Collection</strong><p>No analytics, no telemetry, no fingerprinting.</p></div>
+                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="var(--success)" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                    <line x1="1" y1="1" x2="23" y2="23" />
+                                </svg></div>
+                            <div><strong>Zero Data Collection</strong>
+                                <p>No analytics, no telemetry, no fingerprinting.</p>
+                            </div>
                         </div>
                         <div class="privacy-item" data-reveal="left" data-reveal-delay="250">
-                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                            <div><strong>Direct Cloud Uploads</strong><p>Browser to Google/Microsoft. No middlemen.</p></div>
+                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="var(--success)" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg></div>
+                            <div><strong>Direct Cloud Uploads</strong>
+                                <p>Browser to Google/Microsoft. No middlemen.</p>
+                            </div>
                         </div>
                         <div class="privacy-item" data-reveal="left" data-reveal-delay="300">
-                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-                            <div><strong>Procedural Audio</strong><p>Sound effects generated via Web Audio API. Zero downloads.</p></div>
+                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="var(--success)" stroke-width="2">
+                                    <path d="M9 18V5l12-2v13" />
+                                    <circle cx="6" cy="18" r="3" />
+                                    <circle cx="18" cy="16" r="3" />
+                                </svg></div>
+                            <div><strong>Procedural Audio</strong>
+                                <p>Sound effects generated via Web Audio API. Zero downloads.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-right">
-                    <span class="section-badge" style="--badge-color: var(--color-typography)" data-reveal="right">Delight</span>
+                    <span class="section-badge" style="--badge-color: var(--color-typography)"
+                        data-reveal="right">Delight</span>
                     <h2 class="section-title" data-reveal="right" data-reveal-delay="50">Delightful Details</h2>
-                    <p class="section-subtitle" data-reveal="right" data-reveal-delay="100">Because tools should spark joy.</p>
+                    <p class="section-subtitle" data-reveal="right" data-reveal-delay="100">Because tools should spark
+                        joy.</p>
 
                     <div class="delight-cards">
                         <div class="glass-card delight-card" data-reveal="right" data-reveal-delay="150">
@@ -641,7 +894,8 @@
                             <h4>Procedural Sounds</h4>
                             <p>Custom synthesizer — ticks, pops, swooshes, shimmers.</p>
                             <div class="sound-waves" aria-hidden="true">
-                                <span class="wave"></span><span class="wave"></span><span class="wave"></span><span class="wave"></span><span class="wave"></span>
+                                <span class="wave"></span><span class="wave"></span><span class="wave"></span><span
+                                    class="wave"></span><span class="wave"></span>
                             </div>
                         </div>
                         <div class="glass-card delight-card" data-reveal="right" data-reveal-delay="200">
@@ -669,36 +923,78 @@
     <section class="section" id="shortcuts">
         <div class="container">
             <div class="section-header-centered">
-                <span class="section-badge" style="--badge-color: var(--accent-primary)" data-reveal="down">Shortcuts</span>
+                <span class="section-badge" style="--badge-color: var(--accent-primary)"
+                    data-reveal="down">Shortcuts</span>
                 <h2 class="section-title" data-reveal="up" data-reveal-delay="50">Keyboard-First Workflow</h2>
-                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">Press any key to see it highlight. Every tool and action is one shortcut away.</p>
+                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">Press any key to see it highlight.
+                    Every tool and action is one shortcut away.</p>
             </div>
 
             <div class="shortcuts-interactive" data-reveal="up" data-reveal-delay="150">
                 <div class="glass-card shortcut-group">
                     <h3 class="card-title">Global Capture</h3>
-                    <div class="shortcut-row" data-keys="alt,shift,s"><div class="key-combo"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>S</kbd></div><span class="shortcut-action">Visible Area</span></div>
-                    <div class="shortcut-row" data-keys="alt,shift,a"><div class="key-combo"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>A</kbd></div><span class="shortcut-action">Select Area</span></div>
-                    <div class="shortcut-row" data-keys="alt,shift,f"><div class="key-combo"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>F</kbd></div><span class="shortcut-action">Full Page</span></div>
-                    <div class="shortcut-row" data-keys="alt,shift,d"><div class="key-combo"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>D</kbd></div><span class="shortcut-action">Dev Snapshot</span></div>
+                    <div class="shortcut-row" data-keys="alt,shift,s">
+                        <div class="key-combo"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>S</kbd>
+                        </div><span class="shortcut-action">Visible Area</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="alt,shift,a">
+                        <div class="key-combo"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>A</kbd>
+                        </div><span class="shortcut-action">Select Area</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="alt,shift,f">
+                        <div class="key-combo"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>F</kbd>
+                        </div><span class="shortcut-action">Full Page</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="alt,shift,d">
+                        <div class="key-combo"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>D</kbd>
+                        </div><span class="shortcut-action">Dev Snapshot</span>
+                    </div>
                 </div>
                 <div class="glass-card shortcut-group">
                     <h3 class="card-title">Editor Tools</h3>
-                    <div class="shortcut-row" data-keys="p"><div class="key-combo"><kbd>P</kbd></div><span class="shortcut-action">Pen</span></div>
-                    <div class="shortcut-row" data-keys="a"><div class="key-combo"><kbd>A</kbd></div><span class="shortcut-action">Arrow</span></div>
-                    <div class="shortcut-row" data-keys="r"><div class="key-combo"><kbd>R</kbd></div><span class="shortcut-action">Rectangle</span></div>
-                    <div class="shortcut-row" data-keys="t"><div class="key-combo"><kbd>T</kbd></div><span class="shortcut-action">Text</span></div>
-                    <div class="shortcut-row" data-keys="b"><div class="key-combo"><kbd>B</kbd></div><span class="shortcut-action">Blur</span></div>
-                    <div class="shortcut-row" data-keys="h"><div class="key-combo"><kbd>H</kbd></div><span class="shortcut-action">Highlight</span></div>
+                    <div class="shortcut-row" data-keys="p">
+                        <div class="key-combo"><kbd>P</kbd></div><span class="shortcut-action">Pen</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="a">
+                        <div class="key-combo"><kbd>A</kbd></div><span class="shortcut-action">Arrow</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="r">
+                        <div class="key-combo"><kbd>R</kbd></div><span class="shortcut-action">Rectangle</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="t">
+                        <div class="key-combo"><kbd>T</kbd></div><span class="shortcut-action">Text</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="b">
+                        <div class="key-combo"><kbd>B</kbd></div><span class="shortcut-action">Blur</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="h">
+                        <div class="key-combo"><kbd>H</kbd></div><span class="shortcut-action">Highlight</span>
+                    </div>
                 </div>
                 <div class="glass-card shortcut-group">
                     <h3 class="card-title">Editor Actions</h3>
-                    <div class="shortcut-row" data-keys="control,z"><div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>Z</kbd></div><span class="shortcut-action">Undo</span></div>
-                    <div class="shortcut-row" data-keys="control,y"><div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>Y</kbd></div><span class="shortcut-action">Redo</span></div>
-                    <div class="shortcut-row" data-keys="control,s"><div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>S</kbd></div><span class="shortcut-action">Save</span></div>
-                    <div class="shortcut-row" data-keys="control,c"><div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>C</kbd></div><span class="shortcut-action">Copy</span></div>
-                    <div class="shortcut-row" data-keys="delete"><div class="key-combo"><kbd>Del</kbd></div><span class="shortcut-action">Delete Layer</span></div>
-                    <div class="shortcut-row" data-keys="?"><div class="key-combo"><kbd>?</kbd></div><span class="shortcut-action">Shortcuts Panel</span></div>
+                    <div class="shortcut-row" data-keys="control,z">
+                        <div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>Z</kbd></div><span
+                            class="shortcut-action">Undo</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="control,y">
+                        <div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>Y</kbd></div><span
+                            class="shortcut-action">Redo</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="control,s">
+                        <div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>S</kbd></div><span
+                            class="shortcut-action">Save</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="control,c">
+                        <div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>C</kbd></div><span
+                            class="shortcut-action">Copy</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="delete">
+                        <div class="key-combo"><kbd>Del</kbd></div><span class="shortcut-action">Delete Layer</span>
+                    </div>
+                    <div class="shortcut-row" data-keys="?">
+                        <div class="key-combo"><kbd>?</kbd></div><span class="shortcut-action">Shortcuts Panel</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -711,21 +1007,33 @@
             <h2 class="section-title cta-title" data-reveal="scale" data-reveal-delay="0">
                 Start Capturing.<br><span class="gradient-text">Right Now.</span>
             </h2>
-            <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">No account required. No tracking. Just install and go.</p>
+            <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">No account required. No tracking. Just
+                install and go.</p>
             <div class="cta-buttons" data-reveal="up" data-reveal-delay="200">
-                <a href="#" class="btn btn-primary btn-xl magnetic-btn confetti-trigger">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+                <a href="https://chromewebstore.google.com/detail/snapshot-pro/olileojlplgilnapoghpnknkdhcailhk" target="_blank" rel="noopener" class="btn btn-primary btn-xl magnetic-btn confetti-trigger">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="4" />
+                        <line x1="21.17" y1="8" x2="12" y2="8" />
+                        <line x1="3.95" y1="6.06" x2="8.54" y2="14" />
+                        <line x1="10.88" y1="21.94" x2="15.46" y2="14" />
+                    </svg>
                     <span>Add to Chrome</span>
                 </a>
-                <a href="#" class="btn btn-secondary btn-xl magnetic-btn">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
-                    <span>Add to Edge</span>
+                <a href="https://chromewebstore.google.com/detail/snapshot-pro/olileojlplgilnapoghpnknkdhcailhk" target="_blank" rel="noopener" class="btn btn-secondary btn-xl magnetic-btn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M3 9h18" />
+                    </svg>
+                    <span>Add to Browser</span>
                 </a>
             </div>
             <div class="cta-meta" data-reveal="up" data-reveal-delay="300">
                 <span class="cta-version">v4.1.1</span>
                 <span class="cta-sep">&middot;</span>
                 <span>Manifest V3</span>
+                <span class="cta-sep">&middot;</span>
+                <span>Chrome &amp; Edge</span>
                 <span class="cta-sep">&middot;</span>
                 <span>Privacy First</span>
             </div>
@@ -737,7 +1045,11 @@
         <div class="container footer-container">
             <div class="footer-brand">
                 <div class="footer-logo">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="17" cy="7" r="1.5" fill="currentColor"/></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2" />
+                        <circle cx="12" cy="12" r="4" fill="currentColor" />
+                        <circle cx="17" cy="7" r="1.5" fill="currentColor" />
+                    </svg>
                     <span>Snapshot Pro</span>
                 </div>
                 <p class="footer-tagline">Capture &middot; Annotate &middot; Share</p>
@@ -765,7 +1077,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>Designed &amp; Developed by <strong>BornArtless</strong> &amp; <strong>ArcheonD</strong></p>
+                <p>Website by <strong>ArcheonD</strong> &middot; Extension by <strong>BornArtLess</strong> &amp; <strong>ArcheonD</strong></p>
             </div>
         </div>
     </footer>
@@ -775,4 +1087,5 @@
     <script src="js/interactions.js"></script>
     <script src="js/particles.js"></script>
 </body>
+
 </html>

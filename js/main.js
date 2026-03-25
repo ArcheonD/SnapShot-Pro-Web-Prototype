@@ -139,60 +139,129 @@
         requestAnimationFrame(tick);
     }
 
-    // ---- VITALS COUNT-UP ----
-    const vitalTargets = {
-        vitalLCP: { value: 1.8, suffix: 's', decimals: 1 },
-        vitalFID: { value: 42, suffix: 'ms', decimals: 0 },
-        vitalCLS: { value: 0.03, suffix: '', decimals: 2 },
-        vitalRAM: { value: 24, suffix: ' MB', decimals: 0 }
-    };
-
-    let vitalsAnimated = false;
+    // ---- SCROLL-REACTIVE VITALS ----
+    // Vitals change continuously as user scrolls through the dev section
     const vitalsSection = document.getElementById('devtools');
+    const vitalRanges = {
+        vitalLCP: { min: 0.6, max: 4.8, suffix: 's', decimals: 1, goodMax: 2.5, warnMax: 4 },
+        vitalFID: { min: 8, max: 380, suffix: 'ms', decimals: 0, goodMax: 100, warnMax: 300 },
+        vitalCLS: { min: 0.01, max: 0.38, suffix: '', decimals: 2, goodMax: 0.1, warnMax: 0.25 },
+        vitalRAM: { min: 6, max: 128, suffix: ' MB', decimals: 0, goodMax: 50, warnMax: 90 }
+    };
+    // Seeded pseudo-random so each scroll position maps to consistent values
+    function seededRand(seed) {
+        let x = Math.sin(seed) * 10000;
+        return x - Math.floor(x);
+    }
+    let lastVitalScroll = -1;
 
-    if (vitalsSection) {
-        const vitalsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !vitalsAnimated) {
-                    vitalsAnimated = true;
-                    Object.entries(vitalTargets).forEach(([id, config]) => {
-                        const el = document.getElementById(id);
-                        if (!el) return;
-                        const duration = 1500;
-                        const start = performance.now();
-                        function tick(now) {
-                            const elapsed = now - start;
-                            const progress = Math.min(elapsed / duration, 1);
-                            const eased = 1 - Math.pow(1 - progress, 3);
-                            el.textContent = (config.value * eased).toFixed(config.decimals) + config.suffix;
-                            if (progress < 1) requestAnimationFrame(tick);
-                        }
-                        requestAnimationFrame(tick);
-                    });
-                    vitalsObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-        vitalsObserver.observe(vitalsSection);
+    function updateVitalsOnScroll() {
+        if (!vitalsSection) return;
+        const rect = vitalsSection.getBoundingClientRect();
+        const sectionProgress = 1 - (rect.top / window.innerHeight);
+        if (sectionProgress < 0.2 || sectionProgress > 1.8) return;
+
+        // Quantize to steps so it doesn't change every pixel
+        const step = Math.floor(sectionProgress * 12);
+        if (step === lastVitalScroll) return;
+        lastVitalScroll = step;
+
+        Object.entries(vitalRanges).forEach(([id, r], idx) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const rand = seededRand(step * 7 + idx * 13);
+            const newVal = r.min + rand * (r.max - r.min);
+
+            let statusClass = 'good';
+            if (newVal > r.warnMax) statusClass = 'poor';
+            else if (newVal > r.goodMax) statusClass = 'warn';
+            el.className = 'vital-value ' + statusClass;
+
+            // Animate to new value
+            const startVal = parseFloat(el.textContent) || 0;
+            const start = performance.now();
+            function tick(now) {
+                const p = Math.min((now - start) / 500, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = (startVal + (newVal - startVal) * eased).toFixed(r.decimals) + r.suffix;
+                if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+
+            // Update ring if present
+            const ring = el.closest('.vital')?.querySelector('.vital-ring-fill');
+            if (ring) {
+                const colors = { good: 'var(--success)', warn: 'var(--warning)', poor: 'var(--error)' };
+                ring.style.stroke = colors[statusClass];
+                const pct = Math.max(0, 1 - (newVal - r.min) / (r.max - r.min));
+                ring.style.transition = 'stroke-dashoffset 0.5s ease';
+                ring.style.strokeDashoffset = 97.4 * (1 - pct);
+            }
+        });
     }
 
-    // ---- TERMINAL LINE ANIMATION ----
+    window.addEventListener('scroll', updateVitalsOnScroll, { passive: true });
+
+    // ---- TERMINAL TYPING ON SCROLL (bidirectional) ----
     const terminalBody = document.getElementById('terminalBody');
 
     if (terminalBody) {
-        const termObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const lines = terminalBody.querySelectorAll('.terminal-line');
-                    lines.forEach((line, i) => {
-                        const delay = parseInt(line.dataset.termDelay || '0', 10) + i * 120;
-                        setTimeout(() => line.classList.add('visible'), delay);
-                    });
-                    termObserver.unobserve(entry.target);
+        const termLines = terminalBody.querySelectorAll('.terminal-line');
+        // Store full text for each line
+        const lineTexts = [];
+        termLines.forEach(line => {
+            const textEl = line.querySelector('.line-text');
+            if (textEl) {
+                lineTexts.push({ el: textEl, full: textEl.textContent, shown: false });
+                textEl.textContent = '';
+                line.style.opacity = '0';
+                line.style.transform = 'translateX(-10px)';
+            }
+        });
+
+        let lastTermStep = -1;
+
+        function updateTerminalOnScroll() {
+            const rect = terminalBody.getBoundingClientRect();
+            const progress = 1 - (rect.top / window.innerHeight);
+            // Map progress 0.3-1.2 to 0-1
+            const normalized = Math.max(0, Math.min(1, (progress - 0.3) / 0.9));
+
+            // How many lines should be fully visible
+            const totalLines = lineTexts.length;
+            const linesProgress = normalized * totalLines;
+
+            lineTexts.forEach((item, i) => {
+                const lineEl = termLines[i];
+                if (linesProgress <= i) {
+                    // Not reached yet — hide
+                    lineEl.style.opacity = '0';
+                    lineEl.style.transform = 'translateX(-10px)';
+                    item.el.textContent = '';
+                    item.shown = false;
+                } else if (linesProgress >= i + 1) {
+                    // Fully visible
+                    if (!item.shown) {
+                        lineEl.style.transition = 'opacity 0.3s, transform 0.3s';
+                        lineEl.style.opacity = '1';
+                        lineEl.style.transform = 'translateX(0)';
+                        item.el.textContent = item.full;
+                        item.shown = true;
+                    }
+                } else {
+                    // Partially typing
+                    const charProgress = linesProgress - i;
+                    const charsToShow = Math.floor(charProgress * item.full.length);
+                    lineEl.style.opacity = '1';
+                    lineEl.style.transform = 'translateX(0)';
+                    item.el.textContent = item.full.slice(0, charsToShow);
+                    item.shown = false;
                 }
             });
-        }, { threshold: 0.3 });
-        termObserver.observe(terminalBody);
+        }
+
+        window.addEventListener('scroll', updateTerminalOnScroll, { passive: true });
+        updateTerminalOnScroll();
     }
 
     // ---- FORCE DARK THEME TOGGLE (dev section) ----
