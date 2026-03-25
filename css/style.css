@@ -114,110 +114,399 @@ select {
 /* ── Light Theme — Colorful Glassmorphism ──────────────────── */
 [data-theme="light"] {
   --bg-deep: #f0f2f8;
-  --bg-primary: #e8ecf5;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #f0f0f8;
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-border: rgba(129, 140, 248, 0.12);
-  --glass-blur: blur(20px);
+  --bg-primary: #eaecf8;
+  --bg-secondary: rgba(255, 255, 255, 0.9);
+  --bg-tertiary: rgba(240, 240, 252, 0.85);
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(129, 140, 248, 0.18);
+  --glass-blur: blur(24px);
   --text-primary: #1a1a2e;
-  --text-secondary: #4a4a6a;
-  --text-muted: #7a7a9a;
-  --shadow-glow: 0 0 40px rgba(129, 140, 248, 0.15);
-  --accent-gradient: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b);
+  --text-secondary: #3d3d60;
+  --text-muted: #6a6a90;
+  --shadow-glow: 0 0 60px rgba(129, 140, 248, 0.2);
+  --accent-gradient: linear-gradient(135deg, #6366f1, #d946ef, #f59e0b);
+  --color-stroke: #4f46e5;
+  --color-fill: #7c3aed;
   --color-capture: #d946ef;
   --color-dev: #0d9488;
+  --color-shape: #0891b2;
+  --color-typography: #d97706;
+  --color-transform: #059669;
+  --color-actions: #dc2626;
+  --color-layers: #2563eb;
   --success: #059669;
   --warning: #d97706;
   --error: #dc2626;
 }
 
+/* ── Glass Cards — colorful borders & rainbow reflections ── */
 [data-theme="light"] .glass-card {
-  box-shadow: 0 4px 24px rgba(99, 102, 241, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(129, 140, 248, 0.15);
+  box-shadow:
+    0 4px 24px rgba(99, 102, 241, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 [data-theme="light"] .glass-card:hover {
-  box-shadow: 0 8px 40px rgba(99, 102, 241, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
-  border-color: rgba(99, 102, 241, 0.2);
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow:
+    0 8px 40px rgba(99, 102, 241, 0.14),
+    0 4px 16px rgba(217, 70, 239, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
+/* ── Bento cards — accent glow on hover ── */
+[data-theme="light"] .bento-card {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(129, 140, 248, 0.12);
+  box-shadow:
+    0 2px 16px rgba(99, 102, 241, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="light"] .bento-card:hover {
+  border-color: rgba(99, 102, 241, 0.22);
+  box-shadow:
+    0 8px 32px rgba(99, 102, 241, 0.12),
+    0 0 0 1px rgba(99, 102, 241, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ── Orbs — bigger, more vivid, colorful washes ── */
 [data-theme="light"] .orb-1 {
   background: linear-gradient(135deg, #818cf8, #c084fc);
-  opacity: 0.06;
+  opacity: 0.18;
+  width: 600px;
+  height: 600px;
+  filter: blur(140px);
 }
 
 [data-theme="light"] .orb-2 {
   background: linear-gradient(135deg, #ec4899, #f97316);
-  opacity: 0.04;
+  opacity: 0.12;
+  width: 500px;
+  height: 500px;
+  filter: blur(130px);
 }
 
 [data-theme="light"] .orb-3 {
   background: linear-gradient(135deg, #06b6d4, #10b981);
-  opacity: 0.05;
+  opacity: 0.14;
+  width: 550px;
+  height: 550px;
+  filter: blur(130px);
 }
 
+/* ── Cursor glow — violet tint ── */
 [data-theme="light"] .cursor-glow {
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.04) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(217, 70, 239, 0.03) 40%, transparent 70%);
 }
 
+/* ── Noise — subtle ── */
 [data-theme="light"] .noise-overlay {
-  opacity: 0.015;
+  opacity: 0.02;
 }
 
+/* ── Floating badges — frosted with colored shadow ── */
 [data-theme="light"] .floating-badge {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(129, 140, 248, 0.15);
+  box-shadow:
+    0 4px 20px rgba(99, 102, 241, 0.1),
+    0 1px 4px rgba(0, 0, 0, 0.04);
+  color: var(--text-secondary);
 }
 
+/* ── Mockup & hero glow — colorful ── */
 [data-theme="light"] .mockup-glow,
 [data-theme="light"] .hero-glow {
-  opacity: 0.4;
+  opacity: 0.6;
+  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.15) 0%, rgba(217, 70, 239, 0.08) 40%, transparent 70%);
 }
 
+/* ── Navbar — frosted glass ── */
 [data-theme="light"] .navbar.scrolled {
-  background: rgba(240, 242, 248, 0.85);
-  border-bottom-color: rgba(99, 102, 241, 0.08);
+  background: rgba(240, 242, 248, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom-color: rgba(99, 102, 241, 0.1);
+  box-shadow: 0 4px 24px rgba(99, 102, 241, 0.06);
 }
 
+/* ── Primary button — vivid glow ── */
 [data-theme="light"] .btn-primary {
-  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.25);
+  box-shadow:
+    0 4px 16px rgba(99, 102, 241, 0.3),
+    0 0 0 1px rgba(99, 102, 241, 0.1);
 }
 
-[data-theme="light"] .editor-window,
+[data-theme="light"] .btn-primary:hover {
+  box-shadow:
+    0 8px 28px rgba(99, 102, 241, 0.4),
+    0 0 0 1px rgba(99, 102, 241, 0.15);
+}
+
+/* ── Secondary button — glass ── */
+[data-theme="light"] .btn-secondary {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(99, 102, 241, 0.15);
+}
+
+[data-theme="light"] .btn-secondary:hover {
+  background: rgba(99, 102, 241, 0.06);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* ── Editor window — frosted ── */
+[data-theme="light"] .editor-window {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(129, 140, 248, 0.15);
+  box-shadow:
+    0 24px 80px rgba(99, 102, 241, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
 [data-theme="light"] .ew-canvas {
-  background: #f8f9fc;
+  background: rgba(248, 249, 252, 0.8);
 }
 
 [data-theme="light"] .ew-titlebar,
 [data-theme="light"] .ew-statusbar {
-  background: #eef0f6;
+  background: rgba(238, 240, 246, 0.8);
+  border-color: rgba(129, 140, 248, 0.1);
 }
 
+[data-theme="light"] .ew-tool {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .ew-tool.active {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+[data-theme="light"] .ew-tool:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+/* ── Terminal — frosted with colored lines ── */
 [data-theme="light"] .terminal-line.error {
-  background: rgba(220, 38, 38, 0.06);
+  background: rgba(220, 38, 38, 0.07);
+  border-left: 2px solid rgba(220, 38, 38, 0.4);
 }
 
 [data-theme="light"] .terminal-line.warning {
-  background: rgba(217, 119, 6, 0.06);
+  background: rgba(217, 119, 6, 0.07);
+  border-left: 2px solid rgba(217, 119, 6, 0.4);
 }
 
 [data-theme="light"] .terminal-line.info {
-  background: rgba(13, 148, 136, 0.06);
+  background: rgba(13, 148, 136, 0.07);
+  border-left: 2px solid rgba(13, 148, 136, 0.4);
 }
 
 [data-theme="light"] .terminal-line.success {
-  background: rgba(5, 150, 105, 0.06);
+  background: rgba(5, 150, 105, 0.07);
+  border-left: 2px solid rgba(5, 150, 105, 0.4);
 }
 
+/* ── Section backgrounds — gradient washes ── */
 [data-theme="light"] .section-dark {
-  background: linear-gradient(180deg, rgba(232, 236, 245, 0.5) 0%, #fff 50%, rgba(232, 236, 245, 0.5) 100%);
+  background: linear-gradient(180deg,
+    rgba(232, 236, 245, 0.3) 0%,
+    rgba(255, 255, 255, 0.8) 30%,
+    rgba(248, 240, 255, 0.3) 70%,
+    rgba(232, 236, 245, 0.3) 100%);
 }
 
+/* ── Stats bar — frosted ── */
 [data-theme="light"] .stats-bar {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(129, 140, 248, 0.1);
+  box-shadow: 0 4px 24px rgba(99, 102, 241, 0.06);
 }
 
+[data-theme="light"] .stat-number {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Section badge — colored pill ── */
+[data-theme="light"] .section-badge {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(129, 140, 248, 0.15);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.06);
+}
+
+/* ── Card icon wrap — soft colored background ── */
+[data-theme="light"] .card-icon-wrap {
+  background: rgba(99, 102, 241, 0.06);
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.04);
+}
+
+/* ── Card badge — vivid ── */
+[data-theme="light"] .card-badge {
+  background: rgba(99, 102, 241, 0.08);
+  color: var(--color-stroke);
+}
+
+/* ── Inspector mock — colored border ── */
+[data-theme="light"] .inspector-el.active {
+  border-color: var(--color-dev);
+  background: rgba(13, 148, 136, 0.06);
+}
+
+/* ── Vitals — colored backgrounds ── */
+[data-theme="light"] .vital {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(129, 140, 248, 0.1);
+}
+
+/* ── Toggle switches ── */
+[data-theme="light"] .toggle-switch {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .toggle-switch.on {
+  background: var(--color-dev);
+}
+
+/* ── Panel tags ── */
+[data-theme="light"] .panel-tag {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(129, 140, 248, 0.12);
+}
+
+[data-theme="light"] .panel-tag.active {
+  background: rgba(13, 148, 136, 0.08);
+  border-color: rgba(13, 148, 136, 0.25);
+}
+
+/* ── Privacy items ── */
+[data-theme="light"] .privacy-icon-wrap {
+  background: rgba(5, 150, 105, 0.06);
+  box-shadow: 0 0 20px rgba(5, 150, 105, 0.06);
+}
+
+/* ── Shortcut groups ── */
+[data-theme="light"] .shortcut-group {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] kbd {
+  background: rgba(99, 102, 241, 0.06);
+  border-color: rgba(99, 102, 241, 0.15);
+  box-shadow: 0 2px 0 rgba(99, 102, 241, 0.08);
+}
+
+/* ── Editor feature cards ── */
+[data-theme="light"] .editor-feat-card {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(129, 140, 248, 0.12);
+}
+
+[data-theme="light"] .editor-feat-card:hover {
+  border-color: rgba(129, 140, 248, 0.22);
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.08);
+}
+
+/* ── Props pills ── */
+[data-theme="light"] .prop-pill {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(129, 140, 248, 0.12);
+}
+
+/* ── Format badges ── */
+[data-theme="light"] .format-badge {
+  background: rgba(99, 102, 241, 0.06);
+  border-color: rgba(99, 102, 241, 0.15);
+}
+
+/* ── Delight cards ── */
+[data-theme="light"] .delight-card {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] .achievement {
+  background: rgba(217, 119, 6, 0.06);
+  border-color: rgba(217, 119, 6, 0.15);
+}
+
+/* ── CTA section — gradient wash ── */
+[data-theme="light"] .section-cta {
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(99, 102, 241, 0.03) 30%,
+    rgba(217, 70, 239, 0.04) 60%,
+    rgba(245, 158, 11, 0.02) 100%);
+}
+
+/* ── Footer ── */
 [data-theme="light"] .footer {
-  background: #e8ecf5;
+  background: rgba(232, 236, 245, 0.8);
+  border-top: 1px solid rgba(129, 140, 248, 0.1);
+}
+
+/* ── Scroll progress bar ── */
+[data-theme="light"] .scroll-progress-fill {
+  background: var(--accent-gradient);
+}
+
+/* ── Grid background ── */
+[data-theme="light"] .grid-bg {
+  background-image: radial-gradient(circle, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+}
+
+/* ── Gradient text stays vivid ── */
+[data-theme="light"] .gradient-text {
+  background: linear-gradient(135deg, #4f46e5, #d946ef, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Mockup window ── */
+[data-theme="light"] .mockup-window {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(129, 140, 248, 0.15);
+  box-shadow: 0 24px 60px rgba(99, 102, 241, 0.1);
+}
+
+[data-theme="light"] .mockup-titlebar {
+  background: rgba(238, 240, 246, 0.9);
+}
+
+[data-theme="light"] .mockup-canvas {
+  background: rgba(248, 249, 255, 0.8);
+}
+
+/* ── Export flow icons ── */
+[data-theme="light"] .flow-icon {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(129, 140, 248, 0.12);
+}
+
+/* ── Cloud logos ── */
+[data-theme="light"] .cloud-logo svg {
+  fill: var(--text-secondary);
+}
+
+/* ── Dev terminal card ── */
+[data-theme="light"] .dev-terminal-card {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] .terminal-header {
+  background: rgba(238, 240, 246, 0.9);
+}
+
+[data-theme="light"] .terminal-body {
+  background: rgba(255, 255, 255, 0.4);
 }
 
 /* ── Typography ────────────────────────────────────────────── */
@@ -274,11 +563,6 @@ kbd {
   background-image:
     radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 32px 32px;
-}
-
-[data-theme="light"] .grid-bg {
-  background-image:
-    radial-gradient(circle, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
 }
 
 /* ── Ambient Orbs ──────────────────────────────────────────── */
