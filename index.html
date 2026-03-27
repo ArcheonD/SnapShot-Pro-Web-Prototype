@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Snapshot Pro — The Ultimate Browser Screenshot Tool</title>
     <meta name="description"
         content="Capture, annotate, and share screenshots with 7 capture modes, a full canvas editor, developer diagnostics, and cloud uploads. Chrome & Edge extension.">
@@ -11,7 +11,11 @@
     <meta property="og:description"
         content="The ultimate browser screenshot tool. 7 capture modes, 13+ editor tools, developer diagnostics, cloud uploads.">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#0f0f1a">
+    <meta name="theme-color" content="#0f0f1a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f0f2f8" media="(prefers-color-scheme: light)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
 
     <!-- Favicon -->
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -54,6 +58,16 @@
 
     <!-- Confetti Canvas -->
     <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Sparkles -->
+    <div class="sparkles-container" aria-hidden="true">
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+    </div>
 
     <!-- ===================== NAVBAR ===================== -->
     <nav class="navbar" id="navbar">

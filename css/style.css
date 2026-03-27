@@ -783,6 +783,7 @@ kbd {
   padding: 1px;
   background: var(--accent-gradient);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0.6;
@@ -5094,5 +5095,405 @@ th.highlight-col {
 
   .scroll-indicator {
     display: none;
+  }
+}
+
+/* ── Enhanced Mobile (Android/iOS) ─────────────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --nav-height: 60px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .hero-section {
+    padding-top: calc(var(--nav-height) + 16px);
+    padding-bottom: 32px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .typing-text {
+    font-size: 1.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .hero-ctas .btn {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  .trust-badges {
+    gap: 12px;
+  }
+
+  .trust-badge {
+    font-size: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .stats-grid {
+    gap: 16px;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .bento-card {
+    padding: 16px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card-desc {
+    font-size: 0.8rem;
+  }
+
+  .mockup-window {
+    max-width: 280px;
+  }
+
+  .ew-toolbar {
+    padding: 6px;
+    gap: 2px;
+  }
+
+  .ew-tool {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ew-tool svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .editor-features-row {
+    gap: 12px;
+  }
+
+  .editor-feat-card {
+    padding: 16px;
+  }
+
+  .editor-feat-card h4 {
+    font-size: 0.9rem;
+  }
+
+  .editor-feat-card p {
+    font-size: 0.8rem;
+  }
+
+  .terminal-body {
+    font-size: 10px;
+    padding: 10px;
+  }
+
+  .terminal-line {
+    padding: 4px 6px;
+  }
+
+  .vitals-grid {
+    gap: 8px;
+  }
+
+  .vital {
+    padding: 10px 6px;
+  }
+
+  .vital-label {
+    font-size: 0.6rem;
+  }
+
+  .vital-value {
+    font-size: 0.85rem;
+  }
+
+  .shortcut-group {
+    padding: 14px;
+  }
+
+  .shortcut-row {
+    padding: 6px 0;
+  }
+
+  kbd {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .cta-title {
+    font-size: 1.5rem;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.75rem;
+  }
+
+  /* Hide heavy visual elements on small screens */
+  .mockup-props {
+    display: none;
+  }
+
+  .bento-visual {
+    min-height: 60px;
+  }
+
+  .ew-canvas {
+    min-height: 180px;
+  }
+
+  .mobile-nav {
+    padding: 12px 16px;
+  }
+
+  .mobile-nav-link {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ── Touch-specific ── */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  .btn {
+    min-height: 44px;
+  }
+
+  .ew-tool {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .panel-tag {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .toggle-switch {
+    width: 44px;
+    height: 24px;
+  }
+
+  .toggle-knob {
+    width: 20px;
+    height: 20px;
+  }
+
+  .toggle-switch.on .toggle-knob {
+    transform: translateX(20px);
+  }
+
+  .nav-hamburger {
+    padding: 10px;
+  }
+
+  .nav-hamburger span {
+    width: 22px;
+    height: 2.5px;
+  }
+
+  /* Disable hover effects that don't work on touch */
+  .glass-card:hover,
+  .bento-card:hover {
+    transform: none !important;
+  }
+
+  /* Tap highlight */
+  .btn,
+  .bento-card,
+  .panel-tag,
+  .toggle-switch,
+  .shortcut-row {
+    -webkit-tap-highlight-color: rgba(129, 140, 248, 0.1);
+  }
+}
+
+/* ── Landscape mobile ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-section {
+    min-height: auto;
+    padding: calc(var(--nav-height) + 10px) 0 20px;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+/* ── Floating sparkles (micro-elements) ── */
+.sparkle {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  animation: sparkleFloat 8s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) { left: 10%; animation-delay: 0s; }
+.sparkle:nth-child(2) { left: 25%; animation-delay: 2s; }
+.sparkle:nth-child(3) { left: 45%; animation-delay: 4s; }
+.sparkle:nth-child(4) { left: 65%; animation-delay: 1s; }
+.sparkle:nth-child(5) { left: 80%; animation-delay: 3s; }
+.sparkle:nth-child(6) { left: 92%; animation-delay: 5s; }
+
+@keyframes sparkleFloat {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.6; transform: translateY(80vh) scale(1); }
+  50% { opacity: 0.3; }
+  90% { opacity: 0.5; transform: translateY(10vh) scale(0.8); }
+  100% { transform: translateY(-5vh) scale(0); opacity: 0; }
+}
+
+[data-theme="light"] .sparkle {
+  background: var(--color-stroke);
+}
+
+/* ── Animated gradient border for hero badge ── */
+.glow-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--glow-angle, 0deg),
+    var(--accent-primary),
+    var(--color-capture),
+    var(--color-typography),
+    var(--color-dev),
+    var(--accent-primary));
+  opacity: 0.5;
+  z-index: -1;
+  animation: glowSpin 4s linear infinite;
+}
+
+@keyframes glowSpin {
+  to { --glow-angle: 360deg; }
+}
+
+@property --glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ── Pulse animation for badge dot ── */
+.pulse {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+/* ── Section divider lines ── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  margin: 0;
+}
+
+/* ── Staggered entrance for bento children ── */
+.bento-card:nth-child(1) { transition-delay: 0s; }
+.bento-card:nth-child(2) { transition-delay: 0.05s; }
+.bento-card:nth-child(3) { transition-delay: 0.1s; }
+.bento-card:nth-child(4) { transition-delay: 0.15s; }
+.bento-card:nth-child(5) { transition-delay: 0.2s; }
+.bento-card:nth-child(6) { transition-delay: 0.25s; }
+.bento-card:nth-child(7) { transition-delay: 0.3s; }
+
+/* ── Vitals refresh spin ── */
+.vitals-refresh.spinning svg {
+  animation: spinOnce 0.6s ease;
+}
+
+@keyframes spinOnce {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Active shortcut row glow ── */
+.shortcut-row.active {
+  background: rgba(129, 140, 248, 0.1);
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.shortcut-row.active kbd {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 12px rgba(129, 140, 248, 0.4);
+  transition: all 0.15s;
+}
+
+/* ── Smooth section transitions ── */
+.section + .section {
+  border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="light"] .section + .section {
+  border-top: 1px solid rgba(99, 102, 241, 0.04);
+}
+
+/* ── Safe area insets for modern phones ── */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .footer {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .navbar {
+    padding-top: env(safe-area-inset-top);
   }
 }

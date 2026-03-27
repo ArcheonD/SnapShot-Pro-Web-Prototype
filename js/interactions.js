@@ -192,6 +192,24 @@
         requestAnimationFrame(animateFloats);
     }
 
+    // ---- TOUCH: TAP TO EXPAND BENTO CARDS ----
+    if (isTouch) {
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // Toggle expanded state on tap (for cards with visuals)
+                const visual = card.querySelector('.bento-visual');
+                if (visual) {
+                    visual.style.maxHeight = visual.style.maxHeight ? '' : visual.scrollHeight + 'px';
+                }
+            });
+        });
+
+        // Swipe-friendly vitals: tap to randomize
+        document.querySelectorAll('.vital').forEach(vital => {
+            vital.style.cursor = 'pointer';
+        });
+    }
+
     // ---- COMPARISON TABLE ROW HOVER ----
     document.querySelectorAll('.comparison-table tbody tr').forEach(row => {
         row.addEventListener('mouseenter', () => row.classList.add('hovered'));
