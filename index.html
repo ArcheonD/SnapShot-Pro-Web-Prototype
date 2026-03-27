@@ -856,46 +856,84 @@
                     <p class="section-subtitle" data-reveal="left" data-reveal-delay="100">Everything runs in your
                         browser. No servers, no tracking, no compromises.</p>
 
-                    <div class="privacy-list">
-                        <div class="privacy-item" data-reveal="left" data-reveal-delay="150">
-                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                    stroke="var(--success)" stroke-width="2">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" />
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                                </svg></div>
-                            <div><strong>100% Local Processing</strong>
-                                <p>OCR, stitching, PDF — all on your device.</p>
+                    <!-- Animated Shield Visual -->
+                    <div class="privacy-shield-wrap" data-reveal="scale" data-reveal-delay="120">
+                        <div class="shield-visual">
+                            <div class="shield-ring ring-1"></div>
+                            <div class="shield-ring ring-2"></div>
+                            <div class="shield-ring ring-3"></div>
+                            <div class="shield-core">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <!-- Orbiting dots -->
+                            <div class="shield-orbit-dot dot-a"></div>
+                            <div class="shield-orbit-dot dot-b"></div>
+                            <div class="shield-orbit-dot dot-c"></div>
+                        </div>
+                    </div>
+
+                    <div class="privacy-grid">
+                        <div class="privacy-card pc-local" data-reveal="left" data-reveal-delay="150">
+                            <div class="pc-icon-wrap" style="--pc-color: var(--success)">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                                <div class="pc-icon-pulse"></div>
+                            </div>
+                            <strong>100% Local</strong>
+                            <p>OCR, stitching, PDF — all on your device.</p>
+                            <div class="pc-check">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
                             </div>
                         </div>
-                        <div class="privacy-item" data-reveal="left" data-reveal-delay="200">
-                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                    stroke="var(--success)" stroke-width="2">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                                    <circle cx="12" cy="12" r="3" />
-                                    <line x1="1" y1="1" x2="23" y2="23" />
-                                </svg></div>
-                            <div><strong>Zero Data Collection</strong>
-                                <p>No analytics, no telemetry, no fingerprinting.</p>
+
+                        <div class="privacy-card pc-zero" data-reveal="up" data-reveal-delay="200">
+                            <div class="pc-icon-wrap" style="--pc-color: var(--color-shape)">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-shape)" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                                <div class="pc-icon-pulse"></div>
+                            </div>
+                            <strong>Zero Tracking</strong>
+                            <p>No analytics, no telemetry, no fingerprinting.</p>
+                            <div class="pc-check">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-shape)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
                             </div>
                         </div>
-                        <div class="privacy-item" data-reveal="left" data-reveal-delay="250">
-                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                    stroke="var(--success)" stroke-width="2">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                                </svg></div>
-                            <div><strong>Direct Cloud Uploads</strong>
-                                <p>Browser to Google/Microsoft. No middlemen.</p>
+
+                        <div class="privacy-card pc-cloud" data-reveal="right" data-reveal-delay="150">
+                            <div class="pc-icon-wrap" style="--pc-color: var(--color-layers)">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-layers)" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                                <div class="pc-icon-pulse"></div>
+                            </div>
+                            <strong>Direct Uploads</strong>
+                            <p>Browser to cloud. No middlemen ever.</p>
+                            <div class="pc-check">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-layers)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
                             </div>
                         </div>
-                        <div class="privacy-item" data-reveal="left" data-reveal-delay="300">
-                            <div class="privacy-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                    stroke="var(--success)" stroke-width="2">
-                                    <path d="M9 18V5l12-2v13" />
-                                    <circle cx="6" cy="18" r="3" />
-                                    <circle cx="18" cy="16" r="3" />
-                                </svg></div>
-                            <div><strong>Procedural Audio</strong>
-                                <p>Sound effects generated via Web Audio API. Zero downloads.</p>
+
+                        <div class="privacy-card pc-audio" data-reveal="up" data-reveal-delay="250">
+                            <div class="pc-icon-wrap" style="--pc-color: var(--color-typography)">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-typography)" stroke-width="2">
+                                    <path d="M9 18V5l12-2v13"/>
+                                    <circle cx="6" cy="18" r="3"/>
+                                    <circle cx="18" cy="16" r="3"/>
+                                </svg>
+                                <div class="pc-icon-pulse"></div>
+                            </div>
+                            <strong>Procedural Audio</strong>
+                            <p>Web Audio API synth. Zero file downloads.</p>
+                            <div class="pc-check">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-typography)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
                             </div>
                         </div>
                     </div>

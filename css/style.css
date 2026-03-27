@@ -2823,51 +2823,6 @@ td.highlight-col {
   margin-bottom: 24px;
 }
 
-.privacy-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.privacy-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  transition: border-color 0.3s ease;
-}
-
-.privacy-item:hover {
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-.privacy-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(52, 211, 153, 0.1);
-  color: var(--success);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 1rem;
-}
-
-.privacy-item p {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.privacy-item strong {
-  color: var(--text-primary);
-}
-
 /* Delight cards */
 .delight-cards {
   display: flex;
@@ -4654,81 +4609,295 @@ kbd.card-shortcut {
   align-items: start;
 }
 
-/* ── Privacy Items — glass cards with animated border ──── */
-.privacy-list {
+/* ── Privacy Shield Visual ──────────────────────────────── */
+.privacy-shield-wrap {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  justify-content: center;
+  margin-bottom: 32px;
 }
 
-.privacy-item {
+.shield-visual {
+  position: relative;
+  width: 140px;
+  height: 140px;
   display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.shield-core {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  animation: shieldPulse 3s ease-in-out infinite;
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.12);
+}
+
+@keyframes shieldPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(52, 211, 153, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(52, 211, 153, 0.2); }
+}
+
+.shield-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring-1 {
+  width: 90px;
+  height: 90px;
+  border-color: rgba(52, 211, 153, 0.2);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+.ring-2 {
+  width: 115px;
+  height: 115px;
+  border-color: rgba(6, 182, 212, 0.12);
+  animation: ringPulse 3s ease-in-out infinite 0.5s;
+}
+
+.ring-3 {
+  width: 140px;
+  height: 140px;
+  border-color: rgba(59, 130, 246, 0.08);
+  animation: ringPulse 3s ease-in-out infinite 1s;
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 0.5; }
+}
+
+/* Orbiting dots */
+.shield-orbit-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+}
+
+.dot-a {
+  background: var(--success);
+  animation: orbitA 6s linear infinite;
+  box-shadow: 0 0 8px var(--success);
+}
+
+.dot-b {
+  background: var(--color-shape);
+  animation: orbitB 8s linear infinite;
+  box-shadow: 0 0 8px var(--color-shape);
+}
+
+.dot-c {
+  background: var(--color-layers);
+  animation: orbitC 10s linear infinite;
+  box-shadow: 0 0 8px var(--color-layers);
+}
+
+@keyframes orbitA {
+  from { transform: rotate(0deg) translateX(45px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(45px) rotate(-360deg); }
+}
+
+@keyframes orbitB {
+  from { transform: rotate(120deg) translateX(58px) rotate(-120deg); }
+  to   { transform: rotate(480deg) translateX(58px) rotate(-480deg); }
+}
+
+@keyframes orbitC {
+  from { transform: rotate(240deg) translateX(70px) rotate(-240deg); }
+  to   { transform: rotate(600deg) translateX(70px) rotate(-600deg); }
+}
+
+/* ── Privacy Cards Grid — 2x2 colorful glassmorphism ── */
+.privacy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.privacy-card {
+  position: relative;
+  padding: 20px 16px 16px;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
-  transition: all 0.4s var(--ease-out-expo);
-  position: relative;
   overflow: hidden;
+  transition: all 0.4s var(--ease-out-expo);
+  cursor: default;
 }
 
-.privacy-item::before {
+/* Colored top border accent */
+.privacy-card::before {
   content: '';
   position: absolute;
-  left: 0;
   top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--success);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--pc-color, var(--success));
+  opacity: 0.6;
+  transition: opacity 0.3s, height 0.3s;
+}
+
+/* Radial glow from top */
+.privacy-card::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 80px;
+  background: radial-gradient(ellipse, var(--pc-color, var(--success)), transparent 70%);
   opacity: 0;
-  transition: opacity 0.3s, width 0.3s;
-  border-radius: 0 3px 3px 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  filter: blur(20px);
 }
 
-.privacy-item:hover {
-  border-color: rgba(52, 211, 153, 0.2);
-  transform: translateX(6px);
-  box-shadow: 0 8px 32px rgba(52, 211, 153, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+.privacy-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--pc-color, var(--success)) 25%, transparent);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
 }
 
-.privacy-item:hover::before {
+.privacy-card:hover::before {
   opacity: 1;
-  width: 4px;
+  height: 4px;
 }
 
-.privacy-icon {
+.privacy-card:hover::after {
+  opacity: 0.12;
+}
+
+/* Icon wrap with pulse ring */
+.pc-icon-wrap {
   width: 44px;
   height: 44px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(52, 211, 153, 0.08);
-  flex-shrink: 0;
-  transition: transform 0.4s var(--ease-out-back), background 0.3s;
+  background: color-mix(in srgb, var(--pc-color) 8%, transparent);
+  margin-bottom: 12px;
+  position: relative;
+  transition: transform 0.4s var(--ease-out-back);
 }
 
-.privacy-item:hover .privacy-icon {
-  transform: scale(1.1) rotate(-5deg);
-  background: rgba(52, 211, 153, 0.15);
+.privacy-card:hover .pc-icon-wrap {
+  transform: scale(1.12) rotate(-5deg);
 }
 
-.privacy-item strong {
+.pc-icon-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid var(--pc-color);
+  opacity: 0;
+  animation: iconPulseRing 2.5s ease-out infinite;
+}
+
+@keyframes iconPulseRing {
+  0% { opacity: 0.4; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+.privacy-card strong {
   display: block;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   margin-bottom: 4px;
   color: var(--text-primary);
 }
 
-.privacy-item p {
-  font-size: 0.8rem;
+.privacy-card p {
+  font-size: 0.78rem;
   color: var(--text-muted);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.45;
+}
+
+/* Checkmark badge */
+.pc-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pc-color, var(--success)) 10%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.4s var(--ease-out-back);
+}
+
+.privacy-card:hover .pc-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Per-card color assignment via CSS vars */
+.pc-local  { --pc-color: var(--success); }
+.pc-zero   { --pc-color: var(--color-shape); }
+.pc-cloud  { --pc-color: var(--color-layers); }
+.pc-audio  { --pc-color: var(--color-typography); }
+
+/* ── Light mode — Privacy cards ── */
+[data-theme="light"] .privacy-card {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] .privacy-card:hover {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .shield-core {
+  background: rgba(52, 211, 153, 0.06);
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.08);
+}
+
+/* ── Mobile: privacy grid single column ── */
+@media (max-width: 640px) {
+  .privacy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shield-visual {
+    width: 110px;
+    height: 110px;
+  }
+
+  .shield-core {
+    width: 48px;
+    height: 48px;
+  }
+
+  .shield-core svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ring-1 { width: 70px; height: 70px; }
+  .ring-2 { width: 90px; height: 90px; }
+  .ring-3 { width: 110px; height: 110px; }
 }
 
 /* ── Delight Cards — vibrant gradient glass ────────────── */
