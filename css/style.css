@@ -292,6 +292,258 @@ select {
   background: rgba(99, 102, 241, 0.06);
 }
 
+/* ── Editor page mock — dark content on light bg ── */
+[data-theme="light"] .ew-body {
+  background: #f5f6fa;
+}
+
+[data-theme="light"] .ew-page-logo {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .ew-page-links span {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .ew-page-btn {
+  background: rgba(99, 102, 241, 0.12) !important;
+}
+
+[data-theme="light"] .ew-page-h1 {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .ew-page-p {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .ew-page-card {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Editor annotations — visible on light bg */
+[data-theme="light"] .ew-ann-blur {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .ew-ann-text {
+  color: #fff;
+}
+
+/* Properties panel */
+[data-theme="light"] .ew-props {
+  background: rgba(0, 0, 0, 0.02);
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .ew-prop-label {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .ew-slider-track {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .ew-slider-fill {
+  background: var(--accent-primary);
+}
+
+[data-theme="light"] .ew-pill {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .ew-pill.active {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: rgba(99, 102, 241, 0.2);
+  color: var(--color-stroke);
+}
+
+[data-theme="light"] .ew-tool-sep {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .ew-dim,
+[data-theme="light"] .ew-zoom {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .ew-title {
+  color: var(--text-secondary);
+}
+
+/* Mockup window in hero — light mode */
+[data-theme="light"] .mockup-titlebar {
+  background: rgba(238, 240, 248, 0.95);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .mockup-body {
+  background: #f5f6fa;
+}
+
+[data-theme="light"] .mockup-toolbar {
+  border-right-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .mockup-tool {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .mockup-tool.active {
+  background: var(--tool-color, var(--accent-primary));
+  opacity: 0.7;
+}
+
+[data-theme="light"] .mockup-props {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="light"] .mockup-prop-row {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .mockup-screenshot-bg {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.04), rgba(139, 92, 246, 0.03), rgba(20, 184, 166, 0.04));
+}
+
+/* Layer mock rows */
+[data-theme="light"] .layer-mock-row {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.06);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .layer-mock-row.active {
+  background: rgba(99, 102, 241, 0.06);
+  border-color: rgba(99, 102, 241, 0.15);
+}
+
+/* Props pills in feature cards */
+[data-theme="light"] .prop-pill {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: color-mix(in srgb, var(--pill-color, var(--accent-primary)) 15%, transparent);
+}
+
+/* Format badges */
+[data-theme="light"] .format-badge {
+  background: rgba(99, 102, 241, 0.06);
+  border-color: rgba(99, 102, 241, 0.12);
+  color: var(--color-stroke);
+}
+
+/* Scroll visual in bento */
+[data-theme="light"] .scroll-segment {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .scroll-indicator-mock {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+/* Inspector mock in bento */
+[data-theme="light"] .inspector-el {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .inspector-el.active {
+  border-color: var(--color-dev);
+  background: rgba(13, 148, 136, 0.05);
+}
+
+[data-theme="light"] .inspector-tooltip-mock {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Dev terminal */
+[data-theme="light"] .terminal-header {
+  background: rgba(238, 240, 248, 0.95);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .terminal-body {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="light"] .terminal-title {
+  color: var(--text-muted);
+}
+
+/* Env toggles */
+[data-theme="light"] .env-toggle span {
+  color: var(--text-secondary);
+}
+
+/* Vitals */
+[data-theme="light"] .vital {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .vital-ring-fill {
+  filter: saturate(1.2);
+}
+
+[data-theme="light"] circle[stroke="rgba(255,255,255,0.05)"] {
+  stroke: rgba(0, 0, 0, 0.04);
+}
+
+/* Shortcuts */
+[data-theme="light"] .shortcut-group {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+}
+
+[data-theme="light"] .shortcut-action {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .key-combo span {
+  color: var(--text-muted);
+}
+
+/* CTA section */
+[data-theme="light"] .cta-meta span {
+  color: var(--text-muted);
+}
+
+/* Footer */
+[data-theme="light"] .footer-col a {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .footer-col a:hover {
+  color: var(--color-stroke);
+}
+
+[data-theme="light"] .footer-bottom {
+  border-top-color: rgba(99, 102, 241, 0.08);
+}
+
+/* Stats bar */
+[data-theme="light"] .stat-divider {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+[data-theme="light"] .stat-label {
+  color: var(--text-muted);
+}
+
+/* Shield visual */
+[data-theme="light"] .shield-ring {
+  opacity: 0.6;
+}
+
+[data-theme="light"] .shield-orbit-dot {
+  filter: brightness(0.9);
+}
+
 /* ── Terminal — frosted with colored lines ── */
 [data-theme="light"] .terminal-line.error {
   background: rgba(220, 38, 38, 0.07);
