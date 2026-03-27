@@ -4651,35 +4651,76 @@ kbd.card-shortcut {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 60px;
+  align-items: start;
 }
 
+/* ── Privacy Items — glass cards with animated border ──── */
 .privacy-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .privacy-item {
   display: flex;
   gap: 16px;
   align-items: flex-start;
+  padding: 20px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  transition: all 0.4s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+
+.privacy-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--success);
+  opacity: 0;
+  transition: opacity 0.3s, width 0.3s;
+  border-radius: 0 3px 3px 0;
+}
+
+.privacy-item:hover {
+  border-color: rgba(52, 211, 153, 0.2);
+  transform: translateX(6px);
+  box-shadow: 0 8px 32px rgba(52, 211, 153, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.privacy-item:hover::before {
+  opacity: 1;
+  width: 4px;
 }
 
 .privacy-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(52, 211, 153, 0.06);
+  background: rgba(52, 211, 153, 0.08);
   flex-shrink: 0;
+  transition: transform 0.4s var(--ease-out-back), background 0.3s;
+}
+
+.privacy-item:hover .privacy-icon {
+  transform: scale(1.1) rotate(-5deg);
+  background: rgba(52, 211, 153, 0.15);
 }
 
 .privacy-item strong {
   display: block;
-  font-size: 0.9rem;
-  margin-bottom: 2px;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
   color: var(--text-primary);
 }
 
@@ -4687,8 +4728,10 @@ kbd.card-shortcut {
   font-size: 0.8rem;
   color: var(--text-muted);
   margin: 0;
+  line-height: 1.5;
 }
 
+/* ── Delight Cards — vibrant gradient glass ────────────── */
 .delight-cards {
   display: flex;
   flex-direction: column;
@@ -4696,33 +4739,159 @@ kbd.card-shortcut {
 }
 
 .delight-card {
-  padding: 20px;
+  padding: 24px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-out-expo);
 }
 
-.delight-card h4 {
-  font-size: 0.95rem;
-  margin-bottom: 4px;
+.delight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(129, 140, 248, 0.06), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
 }
 
-.delight-card p {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
+.delight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-color: var(--glass-border-hover, rgba(255, 255, 255, 0.15));
+}
+
+.delight-card:hover::after {
+  opacity: 1;
+}
+
+/* Specific card accent glows */
+.delight-card:nth-child(1):hover {
+  border-color: rgba(245, 158, 11, 0.2);
+  box-shadow: 0 12px 40px rgba(245, 158, 11, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.delight-card:nth-child(1)::after {
+  background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 60%);
+}
+
+.delight-card:nth-child(2):hover {
+  border-color: rgba(236, 72, 153, 0.2);
+  box-shadow: 0 12px 40px rgba(236, 72, 153, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.delight-card:nth-child(2)::after {
+  background: radial-gradient(circle at 50% 0%, rgba(236, 72, 153, 0.08), transparent 60%);
+}
+
+.delight-card:nth-child(3):hover {
+  border-color: rgba(251, 191, 36, 0.2);
+  box-shadow: 0 12px 40px rgba(251, 191, 36, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.delight-card:nth-child(3)::after {
+  background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.08), transparent 60%);
 }
 
 .delight-emoji {
-  font-size: 1.5rem;
-  margin-bottom: 8px;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: inline-block;
+  transition: transform 0.4s var(--ease-out-back);
 }
 
-/* Sound waves */
+.delight-card:hover .delight-emoji {
+  transform: scale(1.2) rotate(8deg);
+}
+
+.delight-card h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.delight-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Sound waves — taller, more prominent */
 .sound-waves {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 3px;
-  height: 20px;
-  margin-top: 12px;
+  gap: 4px;
+  height: 28px;
+  margin-top: 14px;
+}
+
+.wave {
+  width: 4px;
+  border-radius: 2px;
+  background: var(--color-typography);
+  transition: background 0.3s;
+}
+
+.delight-card:hover .wave {
+  background: var(--color-typography);
+  filter: brightness(1.3);
+}
+
+/* Achievement pills — interactive */
+.achievement-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.achievement {
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(251, 191, 36, 0.08);
+  color: var(--warning);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  cursor: default;
+  transition: all 0.3s var(--ease-out-back);
+}
+
+.achievement:hover {
+  background: rgba(251, 191, 36, 0.15);
+  transform: scale(1.08);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.12);
+}
+
+/* ── Light mode overrides for Privacy/Delight ── */
+[data-theme="light"] .privacy-item {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(52, 211, 153, 0.1);
+}
+
+[data-theme="light"] .privacy-item:hover {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 32px rgba(52, 211, 153, 0.08);
+}
+
+[data-theme="light"] .delight-card {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] .delight-card:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="light"] .achievement {
+  background: rgba(217, 119, 6, 0.06);
+  border-color: rgba(217, 119, 6, 0.15);
+}
+
+[data-theme="light"] .achievement:hover {
+  background: rgba(217, 119, 6, 0.12);
 }
 
 .wave {
@@ -5361,34 +5530,39 @@ th.highlight-col {
 /* ── Floating sparkles (micro-elements) ── */
 .sparkle {
   position: fixed;
-  width: 3px;
-  height: 3px;
   border-radius: 50%;
-  background: var(--accent-primary);
   pointer-events: none;
   z-index: 2;
   opacity: 0;
-  animation: sparkleFloat 8s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-.sparkle:nth-child(1) { left: 10%; animation-delay: 0s; }
-.sparkle:nth-child(2) { left: 25%; animation-delay: 2s; }
-.sparkle:nth-child(3) { left: 45%; animation-delay: 4s; }
-.sparkle:nth-child(4) { left: 65%; animation-delay: 1s; }
-.sparkle:nth-child(5) { left: 80%; animation-delay: 3s; }
-.sparkle:nth-child(6) { left: 92%; animation-delay: 5s; }
+/* Varied sizes and colors */
+.sparkle:nth-child(1)  { width: 4px; height: 4px; left: 5%;  background: var(--accent-primary); animation: sparkleFloat 10s ease-in-out infinite 0s; }
+.sparkle:nth-child(2)  { width: 6px; height: 6px; left: 15%; background: var(--color-capture);  animation: sparkleFloat 12s ease-in-out infinite 1.5s; }
+.sparkle:nth-child(3)  { width: 3px; height: 3px; left: 25%; background: var(--color-typography); animation: sparkleFloat 9s ease-in-out infinite 3s; }
+.sparkle:nth-child(4)  { width: 5px; height: 5px; left: 35%; background: var(--color-dev);      animation: sparkleFloat 11s ease-in-out infinite 0.5s; }
+.sparkle:nth-child(5)  { width: 4px; height: 4px; left: 48%; background: var(--accent-secondary); animation: sparkleFloat 13s ease-in-out infinite 2s; }
+.sparkle:nth-child(6)  { width: 7px; height: 7px; left: 58%; background: var(--color-shape);    animation: sparkleFloat 10s ease-in-out infinite 4s; }
+.sparkle:nth-child(7)  { width: 3px; height: 3px; left: 68%; background: var(--color-fill);     animation: sparkleFloat 14s ease-in-out infinite 1s; }
+.sparkle:nth-child(8)  { width: 5px; height: 5px; left: 78%; background: var(--color-capture);  animation: sparkleFloat 11s ease-in-out infinite 3.5s; }
+.sparkle:nth-child(9)  { width: 4px; height: 4px; left: 88%; background: var(--accent-primary); animation: sparkleFloat 9s ease-in-out infinite 2.5s; }
+.sparkle:nth-child(10) { width: 6px; height: 6px; left: 95%; background: var(--color-typography); animation: sparkleFloat 12s ease-in-out infinite 5s; }
+.sparkle:nth-child(11) { width: 3px; height: 3px; left: 42%; background: var(--success);        animation: sparkleFloat 10s ease-in-out infinite 6s; }
+.sparkle:nth-child(12) { width: 5px; height: 5px; left: 72%; background: var(--color-stroke);   animation: sparkleFloat 13s ease-in-out infinite 7s; }
 
 @keyframes sparkleFloat {
-  0% { transform: translateY(100vh) scale(0); opacity: 0; }
-  10% { opacity: 0.6; transform: translateY(80vh) scale(1); }
-  50% { opacity: 0.3; }
-  90% { opacity: 0.5; transform: translateY(10vh) scale(0.8); }
+  0%   { transform: translateY(105vh) scale(0); opacity: 0; }
+  8%   { opacity: 0.7; transform: translateY(85vh) scale(1); }
+  25%  { opacity: 0.4; transform: translateY(60vh) scale(1.2); }
+  50%  { opacity: 0.6; transform: translateY(40vh) scale(0.9); }
+  75%  { opacity: 0.3; transform: translateY(20vh) scale(1.1); }
+  92%  { opacity: 0.5; transform: translateY(5vh) scale(0.7); }
   100% { transform: translateY(-5vh) scale(0); opacity: 0; }
 }
 
-[data-theme="light"] .sparkle {
-  background: var(--color-stroke);
-}
+[data-theme="light"] .sparkle:nth-child(odd) { filter: brightness(0.8); }
+[data-theme="light"] .sparkle:nth-child(even) { filter: brightness(0.9); }
 
 /* ── Animated gradient border for hero badge ── */
 .glow-border {
