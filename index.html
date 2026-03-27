@@ -4,24 +4,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Snapshot Pro — The Ultimate Browser Screenshot Tool</title>
+    <title>Snapshot Pro — Free Screenshot Extension for Chrome & Edge | Capture, Annotate, Share</title>
     <meta name="description"
-        content="Capture, annotate, and share screenshots with 7 capture modes, a full canvas editor, developer diagnostics, and cloud uploads. Chrome & Edge extension.">
-    <meta property="og:title" content="Snapshot Pro — Screenshots, Reimagined">
+        content="Snapshot Pro is a free Chrome & Edge screenshot extension with 7 capture modes, a full canvas editor with 13+ annotation tools, developer diagnostics, full-page scroll capture, and cloud uploads. No account required.">
+    <meta name="keywords" content="screenshot extension, chrome screenshot tool, screen capture, full page screenshot, annotate screenshot, screenshot editor, browser extension, developer tools, web vitals, element capture, free screenshot tool, edge extension">
+    <meta name="author" content="BornArtLess, ArcheonD">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://archeond.github.io/SnapShot-Pro-Web/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Snapshot Pro — Free Screenshot Extension for Chrome & Edge">
     <meta property="og:description"
-        content="The ultimate browser screenshot tool. 7 capture modes, 13+ editor tools, developer diagnostics, cloud uploads.">
+        content="Capture, annotate, and share screenshots with 7 capture modes, a full canvas editor, developer diagnostics, and cloud uploads. Free Chrome & Edge extension.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://archeond.github.io/SnapShot-Pro-Web/">
+    <meta property="og:site_name" content="Snapshot Pro">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Snapshot Pro — Free Screenshot Extension for Chrome & Edge">
+    <meta name="twitter:description" content="7 capture modes, 13+ editor tools, developer diagnostics, cloud uploads. Free Chrome & Edge extension.">
+
+    <!-- Theme -->
     <meta name="theme-color" content="#0f0f1a" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f0f2f8" media="(prefers-color-scheme: light)">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Snapshot Pro">
 
     <!-- Favicon -->
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
+
+    <!-- Structured Data: Software Application -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Snapshot Pro",
+        "description": "Professional screenshot extension for Chrome and Edge. 7 capture modes including full-page scroll, element inspector, and developer diagnostics. Built-in canvas editor with 13+ annotation tools.",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Edge, Chromium",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "softwareVersion": "4.1.1",
+        "author": {
+            "@type": "Organization",
+            "name": "BornArtLess & ArcheonD"
+        },
+        "url": "https://archeond.github.io/SnapShot-Pro-Web/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/snapshot-pro/olileojlplgilnapoghpnknkdhcailhk",
+        "featureList": [
+            "Visible area capture",
+            "Select area capture",
+            "Freeform capture",
+            "Full page scroll capture",
+            "Element capture with DOM inspector",
+            "Developer snapshot with console errors",
+            "Delayed capture with countdown",
+            "Canvas editor with 13+ tools",
+            "Cloud upload to Google Drive and OneDrive",
+            "OCR text extraction",
+            "Export to PNG, JPEG, WebP, PDF"
+        ]
+    }
+    </script>
+
+    <!-- Structured Data: Website -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Snapshot Pro",
+        "url": "https://archeond.github.io/SnapShot-Pro-Web/"
+    }
+    </script>
+
+    <!-- Structured Data: FAQ (helps with rich snippets) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Is Snapshot Pro free?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, Snapshot Pro is completely free to use. There are no premium tiers, subscriptions, or hidden costs."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does Snapshot Pro collect my data?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. All screenshot processing happens locally in your browser. No images are sent to external servers unless you explicitly choose to upload to Google Drive or OneDrive."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What browsers does Snapshot Pro support?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Snapshot Pro works on Google Chrome, Microsoft Edge, and all Chromium-based browsers. It uses Manifest V3."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can Snapshot Pro capture full-page screenshots?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Snapshot Pro automatically scrolls the page and stitches multiple captures into one seamless full-page screenshot. It handles lazy-loaded content, fixed elements, and supports configurable scroll depth and timeout."
+                }
+            }
+        ]
+    }
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,9 +258,7 @@
                     </span>
                 </h1>
                 <p class="hero-subtitle" data-reveal="up" data-reveal-delay="200">
-                    The ultimate browser screenshot tool. <strong>7 capture modes</strong>, a full canvas editor with
-                    <strong>13+ tools</strong>, developer diagnostics, cloud uploads, and an obsessive attention to
-                    detail.
+                    The free screenshot extension for Chrome and Edge. <strong>7 capture modes</strong> including full-page scroll and element inspector. A built-in <strong>canvas editor with 13+ annotation tools</strong>. Developer diagnostics, cloud uploads to Google Drive &amp; OneDrive, and privacy-first design.
                 </p>
                 <div class="hero-ctas" data-reveal="up" data-reveal-delay="300">
                     <a href="https://chromewebstore.google.com/detail/snapshot-pro/olileojlplgilnapoghpnknkdhcailhk" target="_blank" rel="noopener" class="btn btn-primary btn-lg magnetic-btn confetti-trigger">
@@ -344,9 +448,8 @@
             <div class="section-header-centered">
                 <span class="section-badge" style="--badge-color: var(--color-capture)" data-reveal="down">Capture
                     Modes</span>
-                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">7 Ways to Capture</h2>
-                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">From instant one-click screenshots
-                    to intelligent full-page scroll stitching — pick the right mode for every situation.</p>
+                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">7 Screenshot Capture Modes</h2>
+                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">From instant one-click visible area screenshots to intelligent full-page scroll stitching, freeform cutouts, and DOM element capture — the right capture mode for every situation.</p>
             </div>
 
             <div class="features-bento">
@@ -360,8 +463,8 @@
                             <path d="M3 9h18M9 21V9" />
                         </svg>
                     </div>
-                    <h3 class="card-title">Visible Area</h3>
-                    <p class="card-desc">Instant one-click capture of the current viewport. Zero delays.</p>
+                    <h3 class="card-title">Visible Area Screenshot</h3>
+                    <p class="card-desc">Instantly capture the current browser viewport with one click. Zero delays, instant clipboard copy.</p>
                     <kbd class="card-shortcut">Alt+Shift+S</kbd>
                 </div>
 
@@ -404,10 +507,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h3 class="card-title">Full Page <span class="card-badge">Smart Scroll</span></h3>
-                            <p class="card-desc">Automatically scrolls and stitches the entire page into one seamless
-                                image. Retina/DPI-aware with configurable segments, scroll depth, and timeout. Handles
-                                lazy-loaded content and fixed elements.</p>
+                            <h3 class="card-title">Full Page Screenshot <span class="card-badge">Smart Scroll</span></h3>
+                            <p class="card-desc">Automatically scrolls and stitches the entire webpage into one seamless full-page screenshot. Retina/HiDPI-aware with configurable segments, scroll depth, and timeout. Handles lazy-loaded content, sticky headers, and infinite scroll.</p>
                             <kbd class="card-shortcut">Alt+Shift+F</kbd>
                         </div>
                     </div>
@@ -444,8 +545,8 @@
                             <line x1="12" y1="19" x2="20" y2="19" />
                         </svg>
                     </div>
-                    <h3 class="card-title">Dev Snapshot</h3>
-                    <p class="card-desc">Screenshot + console errors + performance metrics + diagnostics, all in one.
+                    <h3 class="card-title">Developer Screenshot</h3>
+                    <p class="card-desc">Capture screenshot with console errors, Core Web Vitals, network requests, and page diagnostics — the perfect developer bug report.
                     </p>
                     <kbd class="card-shortcut">Alt+Shift+D</kbd>
                 </div>
@@ -462,10 +563,8 @@
                             </svg>
                         </div>
                         <div>
-                            <h3 class="card-title">Element Capture <span class="card-badge">Smart Inspector</span></h3>
-                            <p class="card-desc">Click any DOM element to capture it. Live inspector tooltip with tag,
-                                classes, dimensions, font, and color. Multi-select with Shift, keyboard DOM navigation,
-                                and 10+ actions.</p>
+                            <h3 class="card-title">Element Screenshot <span class="card-badge">DOM Inspector</span></h3>
+                            <p class="card-desc">Click any HTML element to capture it individually. Live inspector shows tag name, CSS classes, dimensions, fonts, and colors. Multi-select with Shift, navigate the DOM tree with arrow keys, and access 10+ quick actions.</p>
                         </div>
                     </div>
                     <div class="bento-visual element-visual">
@@ -490,10 +589,9 @@
             <div class="section-header-centered">
                 <span class="section-badge" style="--badge-color: var(--color-fill)" data-reveal="down">Canvas
                     Editor</span>
-                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">A Full Editor,<br><span
+                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">Screenshot Editor<br><span
                         class="gradient-text">Built In.</span></h2>
-                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">13+ annotation tools, a layer
-                    system, context-aware properties panel, undo/redo, and export to PNG, JPEG, WebP, or PDF.</p>
+                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">Annotate screenshots with 13+ tools — arrows, rectangles, text, blur, highlight, and more. Layer system with undo/redo, context-aware properties, and export to PNG, JPEG, WebP, or PDF.</p>
             </div>
 
             <div class="editor-window" data-reveal="up" data-reveal-delay="150">
@@ -685,10 +783,9 @@
             <div class="section-header-centered">
                 <span class="section-badge" style="--badge-color: var(--color-dev)" data-reveal="down">Developer
                     Suite</span>
-                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">Built for<br><span
-                        class="gradient-text">Developers.</span></h2>
-                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">Capture screenshots with console
-                    errors, performance metrics, and full diagnostic context — so bug reports actually make sense.</p>
+                <h2 class="section-title" data-reveal="up" data-reveal-delay="50">Developer Tools<br><span
+                        class="gradient-text">Built In.</span></h2>
+                <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">Capture screenshots with console errors, Core Web Vitals (LCP, FID, CLS), network requests, and full diagnostic context. Dev Snapshot creates shareable bug reports with one click.</p>
             </div>
 
             <div class="dev-bento">
@@ -1065,8 +1162,7 @@
             <h2 class="section-title cta-title" data-reveal="scale" data-reveal-delay="0">
                 Start Capturing.<br><span class="gradient-text">Right Now.</span>
             </h2>
-            <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">No account required. No tracking. Just
-                install and go.</p>
+            <p class="section-subtitle" data-reveal="up" data-reveal-delay="100">Free screenshot extension for Chrome and Edge. No account required. No tracking. Install in seconds and start capturing.</p>
             <div class="cta-buttons" data-reveal="up" data-reveal-delay="200">
                 <a href="https://chromewebstore.google.com/detail/snapshot-pro/olileojlplgilnapoghpnknkdhcailhk" target="_blank" rel="noopener" class="btn btn-primary btn-xl magnetic-btn confetti-trigger">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1136,6 +1232,7 @@
             </div>
             <div class="footer-bottom">
                 <p>Website by <strong>ArcheonD</strong> &middot; Extension by <strong>BornArtLess</strong> &amp; <strong>ArcheonD</strong></p>
+                <p class="footer-seo">Snapshot Pro is a free screenshot extension for Google Chrome and Microsoft Edge. Take full-page screenshots, annotate with arrows, text, blur, and shapes, capture DOM elements, and generate developer bug reports with console errors and Web Vitals.</p>
             </div>
         </div>
     </footer>

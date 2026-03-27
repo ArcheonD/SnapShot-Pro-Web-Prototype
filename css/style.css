@@ -3505,6 +3505,17 @@ td.highlight-col {
   justify-content: space-between;
   font-size: 0.8rem;
   color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-seo {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  opacity: 0.5;
+  max-width: 600px;
+  line-height: 1.5;
+  margin-top: 12px;
 }
 
 /* ── Scroll Reveal Animations ──────────────────────────────── */
